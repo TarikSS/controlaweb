@@ -1,7 +1,27 @@
 "use client";
 
 import { useActionState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense } from "react";
 import { entrar, type EstadoLogin } from "./actions";
+
+const mensagens: Record<string, string> = {
+  "sem-permissao": "Seu usuário entrou, mas não está marcado como administrador.",
+  "sem-perfil": "Seu usuário entrou, mas não tem perfil no banco.",
+  perfil: "Erro ao ler o perfil no banco.",
+};
+
+function AvisoErro() {
+  const sp = useSearchParams();
+  const erro = sp.get("erro");
+  if (!erro) return null;
+  return (
+    <div className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+      <p>{mensagens[erro] ?? erro}</p>
+      {sp.get("detalhe") && <p className="mt-1 break-all font-mono text-xs">{sp.get("detalhe")}</p>}
+    </div>
+  );
+}
 
 export default function LoginPage() {
   const [estado, acao, pendente] = useActionState<EstadoLogin, FormData>(entrar, {});
@@ -15,6 +35,9 @@ export default function LoginPage() {
           </h1>
           <p className="text-sm text-zinc-500">Entre no painel da loja</p>
         </div>
+        <Suspense>
+          <AvisoErro />
+        </Suspense>
         <div>
           <label className="rotulo" htmlFor="email">E-mail</label>
           <input className="campo" id="email" name="email" type="email" required autoComplete="email" />

@@ -9,8 +9,14 @@ export async function requireAdmin() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const { data: perfil } = await supabase.from("perfis").select("papel").eq("user_id", user.id).single();
-  if (perfil?.papel !== "admin") redirect("/login?erro=sem-permissao");
+  const { data: perfil, error } = await supabase.from("perfis").select("papel").eq("user_id", user.id).maybeSingle();
+
+  if (error) {
+    console.error("requireAdmin: erro ao ler perfil", error);
+    redirect(`/login?erro=perfil&detalhe=${encodeURIComponent(error.message)}`);
+  }
+  if (!perfil) redirect(`/login?erro=sem-perfil&detalhe=${encodeURIComponent(user.email ?? user.id)}`);
+  if (perfil.papel !== "admin") redirect(`/login?erro=sem-permissao&detalhe=${encodeURIComponent(`${user.email}: papel=${perfil.papel}`)}`);
 
   return { supabase, user };
 }
