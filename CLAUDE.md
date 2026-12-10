@@ -90,7 +90,14 @@ Ela usa security_invoker: para o catálogo público (fase 7) criar uma função 
 - [x] Fase 2 — cadastro por foto com IA (/painel/estoque/ia): até 3 fotos analisadas em paralelo, revisão e salvamento em lote;
       estilo das descrições por loja (configuracoes.ia_instrucoes); lib em src/lib/ia/descrever.ts (structured outputs).
       Fotos do formulário de produto agora vão direto do navegador ao Storage (src/lib/fotos.ts).
-- [ ] Fase 3 — WhatsApp (Evolution API): conexão, grupos, envio de foto/enquete, webhook de votos. TESTAR CEDO se vem telefone ou LID.
+- [~] Fase 3 — WhatsApp (código pronto, falta teste real): /painel/whatsapp com QR Code, grupos (busca ou comando
+      `!registrar` no grupo), teste de enquete com votos ao vivo e diagnóstico (whatsapp_eventos, 7 dias).
+      Evolution API FIXADA em v2.3.7 (2.4+ exige licença); instalação em infra/whatsapp/instalar.sh (Docker + Caddy HTTPS
+      via sslip.io, salva mensagens para decifrar votos). Uma instância por loja (`cw-<slug>`), servidor da plataforma
+      (env EVOLUTION_URL, EVOLUTION_API_KEY, WHATSAPP_WEBHOOK_TOKEN). Webhook /api/webhooks/whatsapp/<loja_id>?token=.
+      Leitor de votos tolerante a formatos (src/lib/whatsapp/votos.ts): rótulo, objeto {name} ou hash SHA-256;
+      telefone via participantAlt/participantPn, senão guarda o LID. NO PRIMEIRO TESTE REAL: conferir no diagnóstico o
+      formato do voto e se vem telefone ou LID, e ajustar o leitor + testes.
 - [ ] Fase 4 — PDVs: assistente, disparo agendado, encerramento, apuração, retorno ao estoque, log
 - [ ] Fase 5 — área do comprador e Mercado Pago
 - [ ] Fase 6 — cofre e envio (SuperFrete)

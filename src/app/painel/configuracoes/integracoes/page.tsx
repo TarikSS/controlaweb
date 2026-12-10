@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 import { requireLojista } from "@/lib/auth";
 import { mascarar, obterCredenciais } from "@/lib/credenciais";
@@ -24,6 +25,8 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
   const claudeOk = !!cred.claude_api_key;
   const mpOk = !!cred.mp_access_token && !!cred.mp_public_key;
   const sfOk = !!cred.superfrete_token && !!r.cep && !!r.nome;
+  const { data: wa } = await supabase.from("lojas").select("whatsapp_status").eq("id", loja.id).single();
+  const waOk = wa?.whatsapp_status === "conectado";
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -135,11 +138,9 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
       </Bloco>
 
       {/* WHATSAPP */}
-      <Bloco id="whatsapp" titulo="WhatsApp" ok={false} textoPendente="Chega na Fase 3">
-        <Dica titulo="Como vai funcionar">
-          <p>Você não vai precisar de chave nenhuma: na tela de WhatsApp aparece um QR Code, você escaneia com o celular do número da loja
-            (como no WhatsApp Web) e pronto. Recomendamos um número só para a loja, separado do pessoal.</p>
-        </Dica>
+      <Bloco id="whatsapp" titulo="WhatsApp" ok={waOk} textoPendente="Desconectado">
+        <p className="text-sm text-zinc-600">Não precisa de chave: a conexão é por QR Code, como no WhatsApp Web.</p>
+        <Link href="/painel/whatsapp" className="botao-sec">Ir para a tela de WhatsApp</Link>
       </Bloco>
     </div>
   );

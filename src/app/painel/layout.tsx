@@ -10,8 +10,7 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
   {
     titulo: "WhatsApp",
     itens: [
-      { href: "#", nome: "Conexão e grupos", embreve: "Fase 3" },
-      { href: "#", nome: "Chat", embreve: "Fase 3" },
+      { href: "/painel/whatsapp", nome: "Conexão, grupos e teste" },
     ],
   },
   {
