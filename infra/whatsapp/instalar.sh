@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Instala o servidor de WhatsApp da plataforma (Evolution API 2.3.7 + Postgres + Redis + HTTPS automático).
-# Uso, na VPS Ubuntu como root:   bash instalar.sh            (endereço automático via sslip.io)
-#                                  bash instalar.sh meu.dominio (se você tiver um domínio apontado para a VPS)
+# Uso, na VPS Ubuntu:             sudo bash instalar.sh            (endereço automático via sslip.io)
+#                                  sudo bash instalar.sh meu.dominio (se você tiver um domínio apontado para a VPS)
 set -euo pipefail
+[ "$(id -u)" -eq 0 ] || { echo "Rode com sudo: sudo bash instalar.sh"; exit 1; }
 
 VERSAO_EVOLUTION="v2.3.7"   # 2.4+ exige licença da Evolution Foundation: não atualizar sem testar
 PASTA=/opt/evolution
@@ -100,9 +101,19 @@ EOF
 echo "VERSAO_EVOLUTION=${VERSAO_EVOLUTION}" >> .env
 sort -u -t= -k1,1 .env -o .env
 
+# Imagens Ubuntu da Oracle Cloud vêm com regras próprias de iptables que bloqueiam tudo além do SSH
+if [ -f /etc/iptables/rules.v4 ] && grep -q "icmp-host-prohibited" /etc/iptables/rules.v4; then
+  echo ">> Oracle Cloud detectada: liberando as portas 80 e 443 no iptables..."
+  for porta in 80 443; do
+    iptables -C INPUT -p tcp --dport $porta -j ACCEPT 2>/dev/null || iptables -I INPUT 5 -p tcp --dport $porta -j ACCEPT
+  done
+  command -v netfilter-persistent >/dev/null && netfilter-persistent save >/dev/null
+  echo ">> Liberando só SSH, HTTP e HTTPS..."
+else
 echo ">> Liberando só SSH, HTTP e HTTPS no firewall..."
 ufw allow OpenSSH >/dev/null; ufw allow 80/tcp >/dev/null; ufw allow 443/tcp >/dev/null
 ufw --force enable >/dev/null
+fi
 
 echo ">> Subindo os serviços (a primeira vez demora alguns minutos)..."
 docker compose pull
