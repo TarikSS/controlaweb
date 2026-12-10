@@ -34,9 +34,8 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
   {
     titulo: "Configurações",
     itens: [
+      { href: "/painel/configuracoes/integracoes", nome: "Integrações (APIs)" },
       { href: "/painel/configuracoes/enquetes", nome: "Enquetes e leilão" },
-      { href: "/painel/configuracoes/ia", nome: "IA nas descrições" },
-      { href: "#", nome: "Pagamento e frete", embreve: "Fases 5 e 6" },
     ],
   },
 ];

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { requireLojista } from "@/lib/auth";
 import { reais } from "@/lib/formato";
+import { Dica } from "@/components/Dica";
 
 type Linha = {
   id: string;
@@ -60,6 +61,15 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
         </div>
       </div>
 
+      <Dica titulo="Como funciona o estoque">
+        <ul>
+          <li><b>Disponível</b> = quantidade menos o que já foi vendido e o que está reservado em PDV aberto.</li>
+          <li>Produto colocado num PDV some do catálogo até o PDV terminar; o que não vender volta sozinho.</li>
+          <li><b>Valor</b> é a referência de mercado; <b>valor p/ venda</b> é o que vai para a enquete e o catálogo.</li>
+          <li>Clique no nome para editar. &quot;Exportar CSV&quot; abre no Excel com as colunas certas.</li>
+          <li>Para cadastrar muitos de uma vez, use <b>Cadastrar por foto (IA)</b>.</li>
+        </ul>
+      </Dica>
       <div className="flex flex-wrap gap-2">
         <Aba ativo={!categoria} href={link({ categoria: "" })}>Todas</Aba>
         {categorias?.map((c) => (

@@ -12,8 +12,16 @@ A conta do CLIENTE é única e vale para todas as lojas (pedidos e cofre separad
 2. O painel mostra o que fazer hoje (pagamentos a conferir, envios a etiquetar, atrasados), não só relatórios.
 3. Celular primeiro: o lojista opera pelo celular durante o leilão. Toda tela precisa funcionar bem em tela pequena.
 4. WhatsApp é a parte mais frágil: proteger o número (ritmo de envio, nada automático no privado) e registrar tudo no log.
-5. O lojista não configura tecnologia: a chave da IA é da plataforma (ANTHROPIC_API_KEY); ele só ajusta o estilo do texto.
+5. Toda tela tem uma Dica 💡 (src/components/Dica.tsx) que abre e explica; todo campo que exige configuração externa
+   tem passo a passo ali mesmo, sem mandar para outra página. Linguagem simples, de lojista.
+   Integrações ficam TODAS em Configurações → Integrações (APIs): Claude, Mercado Pago, SuperFrete, WhatsApp.
 6. Fotos são reduzidas no navegador e enviadas direto ao Storage (a Vercel recusa envios acima de 4,5 MB).
+
+## Chaves das integrações (0004_integracoes.sql)
+- Tabela `loja_credenciais`: sem policies; só o servidor lê com service_role (`src/lib/credenciais.ts`).
+  Nunca mandar chave completa ao navegador: usar `mascarar()`. Só dono da loja (ou superadmin) altera (`podeConfigurar`).
+- Claude: chave e modelo da loja; ANTHROPIC_API_KEY da Vercel é só reserva enquanto a loja não configura a dela.
+- Webhook do Mercado Pago (Fase 5): `/api/webhooks/mercadopago/<loja_id>`.
 
 ## Três portas de entrada
 - `/loja` — login do lojista (e-mail e senha). Leva ao `/painel` da loja.

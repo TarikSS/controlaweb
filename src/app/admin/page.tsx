@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/server";
 import { sair } from "@/app/loja/actions";
 import { abrirPainel, adicionarMembro, alternarLojaAtiva, removerMembro } from "./actions";
 import { NovaLojaForm } from "./NovaLojaForm";
+import { Dica } from "@/components/Dica";
 
 type Membro = { user_id: string; papel: string };
 
@@ -37,6 +38,14 @@ export default async function AdminPage() {
         </div>
       </header>
 
+      <Dica titulo="Como administrar a plataforma">
+        <ul>
+          <li><b>Nova loja</b>: informe o nome, o endereço (vai na URL do catálogo) e o e-mail do dono. Se o e-mail for novo, informe uma senha inicial e passe para ele.</li>
+          <li>O dono entra em <code>/loja</code> e configura as integrações da própria loja.</li>
+          <li><b>Acessos</b>: &quot;dono&quot; mexe em tudo, inclusive chaves de API; &quot;equipe&quot; opera estoque e vendas.</li>
+          <li><b>Desativar</b> bloqueia o painel da loja sem apagar nada. <b>Abrir painel</b> deixa você operar a loja como suporte.</li>
+        </ul>
+      </Dica>
       <div className="grid gap-4 sm:grid-cols-3">
         <Resumo titulo="Lojas" valor={lojas?.length ?? 0} />
         <Resumo titulo="Lojas ativas" valor={lojas?.filter((l) => l.ativa).length ?? 0} />

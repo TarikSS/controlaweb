@@ -1,6 +1,7 @@
 import { requireLojista } from "@/lib/auth";
 import { formatarReais, opcoesLeilao, type Faixa } from "@/lib/regras/enquete";
 import { excluirFaixa, salvarFaixa } from "./actions";
+import { Dica } from "@/components/Dica";
 
 type Linha = Faixa & { id: string };
 
@@ -31,6 +32,14 @@ export default async function EnquetesConfigPage() {
         </p>
       </div>
 
+      <Dica titulo="Como as opções do leilão são calculadas">
+        <ol>
+          <li>O sistema pega o <b>valor para venda</b> do produto e vê em que faixa ele cai.</li>
+          <li>Cada percentual da faixa vira uma opção da enquete: valor x percentual, sempre arredondado <b>para cima</b> no real (R$ 7,50 vira R$ 8).</li>
+          <li>Exemplo com 80, 90, 100, 110 e 120%: um produto de R$ 85 gera R$ 68, 77, 85, 94 e 102.</li>
+        </ol>
+        <p>Use de 2 a 12 percentuais por faixa (limite do WhatsApp). A linha verde mostra uma prévia. A venda direta não usa faixas: vai o valor do produto e &quot;X&quot;.</p>
+      </Dica>
       {faixas.map((f, i) => (
         <div key={f.id} className="cartao space-y-3 p-4">
           <form action={salvarFaixa} className="flex flex-wrap items-end gap-3">

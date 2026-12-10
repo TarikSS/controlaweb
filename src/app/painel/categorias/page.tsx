@@ -1,5 +1,6 @@
 import { requireLojista } from "@/lib/auth";
 import { excluirCategoria, salvarCategoria } from "./actions";
+import { Dica } from "@/components/Dica";
 
 export default async function CategoriasPage() {
   const { supabase, loja } = await requireLojista();
@@ -28,6 +29,13 @@ export default async function CategoriasPage() {
         <p className="text-sm text-zinc-500">Organizam o estoque e as abas do catálogo. Peso e caixa padrão ajudam no cálculo do frete.</p>
       </div>
 
+      <Dica titulo="Como usar categorias">
+        <ul>
+          <li>Crie as categorias do jeito que seu cliente procura (ex.: Miniaturas, Cartas, Funko, Roupas).</li>
+          <li><b>Ordem</b> define a sequência das abas no estoque e no catálogo (menor primeiro).</li>
+          <li><b>Peso padrão</b> e <b>caixa padrão</b> são usados no frete quando o produto não tem peso e medidas próprios. Assim você não precisa pesar item por item.</li>
+        </ul>
+      </Dica>
       <form action={salvarCategoria} className="cartao flex flex-wrap gap-2 p-4">
         {camposCategoria()}
         <button className="botao">Adicionar</button>

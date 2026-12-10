@@ -42,12 +42,15 @@ export async function descreverProduto(params: {
   urlFoto: string;
   categorias: string[];
   instrucoesLoja?: string | null;
+  /** chave da loja (Integrações); sem ela, usa a da plataforma como reserva */
+  apiKeyLoja?: string | null;
+  modeloLoja?: string | null;
 }): Promise<Sugestao> {
-  const apiKey = process.env.ANTHROPIC_API_KEY;
-  if (!apiKey) throw new Error("A chave da API do Claude (ANTHROPIC_API_KEY) não está configurada na Vercel.");
+  const apiKey = params.apiKeyLoja || process.env.ANTHROPIC_API_KEY;
+  if (!apiKey) throw new Error("Configure a chave do Claude em Configurações → Integrações (APIs).");
 
   const client = new Anthropic({ apiKey });
-  const modelo = process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
+  const modelo = params.modeloLoja || process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5";
 
   const prompt = `Você ajuda uma loja que vende produtos em grupos de WhatsApp (leilões e venda direta por enquete).
 Analise a foto e prepare o cadastro do produto, em português do Brasil.

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { requireLojista } from "@/lib/auth";
 import { descreverProduto } from "@/lib/ia/descrever";
+import { obterCredenciais } from "@/lib/credenciais";
 
 export type Rascunho = {
   foto: string;
@@ -24,9 +25,10 @@ export async function analisarFoto(url: string): Promise<{ ok: true; rascunho: R
   // Só fotos da pasta desta loja: impede usar a IA da plataforma com imagens de fora
   if (!fotoDaLoja(url, loja.id)) return { ok: false, erro: "Foto inválida." };
 
-  const [{ data: categorias }, { data: config }] = await Promise.all([
+  const [{ data: categorias }, { data: config }, cred] = await Promise.all([
     supabase.from("categorias").select("id, nome").eq("loja_id", loja.id).order("ordem"),
     supabase.from("configuracoes").select("valor").eq("loja_id", loja.id).eq("chave", "ia_instrucoes").maybeSingle(),
+    obterCredenciais(loja.id),
   ]);
 
   try {
@@ -34,6 +36,8 @@ export async function analisarFoto(url: string): Promise<{ ok: true; rascunho: R
       urlFoto: url,
       categorias: (categorias ?? []).map((c) => c.nome),
       instrucoesLoja: typeof config?.valor === "string" ? config.valor : null,
+      apiKeyLoja: cred.claude_api_key,
+      modeloLoja: cred.claude_modelo,
     });
     const categoria = (categorias ?? []).find((c) => c.nome.toLowerCase() === s.categoria.trim().toLowerCase());
     return {
@@ -42,7 +46,10 @@ export async function analisarFoto(url: string): Promise<{ ok: true; rascunho: R
     };
   } catch (e) {
     console.error("analisarFoto", e);
-    return { ok: false, erro: (e as Error).message };
+    const msg = (e as Error).message;
+    if (/401|authentication|invalid x-api-key/i.test(msg)) return { ok: false, erro: "Chave do Claude inválida. Confira em Integrações (APIs)." };
+    if (/credit|billing|402/i.test(msg)) return { ok: false, erro: "Sem crédito na conta do Claude. Adicione em console.anthropic.com → Billing." };
+    return { ok: false, erro: msg };
   }
 }
 

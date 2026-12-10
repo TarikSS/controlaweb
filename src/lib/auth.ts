@@ -30,10 +30,12 @@ export async function requireLojista() {
     .from("loja_membros")
     .select("papel, lojas(id, nome, slug, ativa)")
     .eq("user_id", user.id);
-  const minhas = (membros ?? []).map((m) => m.lojas as unknown as Loja).filter(Boolean);
+  const minhas = (membros ?? [])
+    .map((m) => ({ ...(m.lojas as unknown as Loja), papel: m.papel as "dono" | "equipe" }))
+    .filter((l) => l.id);
 
   const escolhida = (await cookies()).get(COOKIE_LOJA)?.value;
-  let loja = minhas.find((l) => l.id === escolhida) ?? null;
+  let loja: (Loja & { papel?: "dono" | "equipe" }) | null = minhas.find((l) => l.id === escolhida) ?? null;
 
   // Superadmin pode abrir o painel de qualquer loja
   if (!loja && superadmin && escolhida) {
@@ -45,7 +47,9 @@ export async function requireLojista() {
   if (!loja) redirect(superadmin ? "/admin" : `/loja?erro=sem-loja&detalhe=${encodeURIComponent(user.email ?? "")}`);
   if (!loja.ativa && !superadmin) redirect("/loja?erro=loja-inativa");
 
-  return { supabase, user, loja, superadmin, outrasLojas: minhas.filter((l) => l.id !== loja.id) };
+  // Dono e superadmin mexem em integrações e configurações sensíveis; equipe só opera
+  const podeConfigurar = superadmin || loja.papel === "dono";
+  return { supabase, user, loja, superadmin, podeConfigurar, outrasLojas: minhas.filter((l) => l.id !== loja.id) };
 }
 
 /** Garante que quem chamou é o dono da plataforma. */
