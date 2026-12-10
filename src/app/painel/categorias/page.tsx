@@ -1,11 +1,11 @@
-import { requireAdmin } from "@/lib/auth";
+import { requireLojista } from "@/lib/auth";
 import { excluirCategoria, salvarCategoria } from "./actions";
 
 export default async function CategoriasPage() {
-  const { supabase } = await requireAdmin();
+  const { supabase, loja } = await requireLojista();
   const [{ data: categorias }, { data: caixas }] = await Promise.all([
-    supabase.from("categorias").select("*").order("ordem").order("nome"),
-    supabase.from("caixas").select("id, nome").order("nome"),
+    supabase.from("categorias").select("*").eq("loja_id", loja.id).order("ordem").order("nome"),
+    supabase.from("caixas").select("id, nome").eq("loja_id", loja.id).order("nome"),
   ]);
 
   const camposCategoria = (c?: { id: string; nome: string; ordem: number; peso_padrao_g: number | null; caixa_padrao_id: string | null }) => (

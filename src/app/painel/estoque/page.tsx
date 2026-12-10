@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { requireLojista } from "@/lib/auth";
 import { reais } from "@/lib/formato";
 
 type Linha = {
@@ -21,12 +21,13 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
   const busca = typeof sp.busca === "string" ? sp.busca.trim() : "";
   const mostrar = sp.mostrar === "sem-saldo" ? "sem-saldo" : sp.mostrar === "inativos" ? "inativos" : "disponiveis";
 
-  const { supabase } = await requireAdmin();
-  const { data: categorias } = await supabase.from("categorias").select("id, nome").order("ordem").order("nome");
+  const { supabase, loja } = await requireLojista();
+  const { data: categorias } = await supabase.from("categorias").select("id, nome").eq("loja_id", loja.id).order("ordem").order("nome");
 
   let consulta = supabase
     .from("produtos_saldo")
     .select("id, codigo, nome, fotos, valor, valor_venda, quantidade, disponivel, vinculado_em, categoria_id")
+    .eq("loja_id", loja.id)
     .eq("ativo", mostrar !== "inativos")
     .order("posicao")
     .order("criado_em", { ascending: false })

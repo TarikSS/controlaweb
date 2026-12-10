@@ -1,12 +1,12 @@
-import { requireAdmin } from "@/lib/auth";
+import { requireLojista } from "@/lib/auth";
 import { formatarReais, opcoesLeilao, type Faixa } from "@/lib/regras/enquete";
 import { excluirFaixa, salvarFaixa } from "./actions";
 
 type Linha = Faixa & { id: string };
 
 export default async function EnquetesConfigPage() {
-  const { supabase } = await requireAdmin();
-  const { data } = await supabase.from("faixas_enquete").select("id, ate_valor, percentuais");
+  const { supabase, loja } = await requireLojista();
+  const { data } = await supabase.from("faixas_enquete").select("id, ate_valor, percentuais").eq("loja_id", loja.id);
   const faixas = ((data ?? []) as Linha[])
     .map((f) => ({ ...f, ate_valor: f.ate_valor === null ? null : Number(f.ate_valor), percentuais: f.percentuais.map(Number) }))
     .sort((a, b) => (a.ate_valor ?? Infinity) - (b.ate_valor ?? Infinity));

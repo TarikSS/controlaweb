@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
-// Renova a sessão do Supabase a cada requisição e manda para o login quem tenta abrir o painel sem estar logado.
+// Renova a sessão do Supabase a cada requisição e manda para o login do lojista quem tenta abrir o painel ou o admin sem estar logado.
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
@@ -22,9 +22,10 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user && request.nextUrl.pathname.startsWith("/painel")) {
+  const caminho = request.nextUrl.pathname;
+  if (!user && (caminho.startsWith("/painel") || caminho.startsWith("/admin"))) {
     const url = request.nextUrl.clone();
-    url.pathname = "/login";
+    url.pathname = "/loja";
     return NextResponse.redirect(url);
   }
 

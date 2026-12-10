@@ -1,16 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { requireLojista } from "@/lib/auth";
 
 // Exporta o estoque filtrado em CSV (abre no Excel e no Google Sheets).
 export async function GET(request: NextRequest) {
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return new NextResponse("Não autorizado", { status: 401 });
+  const { supabase, loja } = await requireLojista();
 
   const sp = request.nextUrl.searchParams;
   let consulta = supabase
     .from("produtos_saldo")
     .select("codigo, nome, descricao, valor, valor_venda, quantidade, disponivel, peso_g, altura_cm, largura_cm, comprimento_cm, vinculado_em, fotos, categorias(nome)")
+    .eq("loja_id", loja.id)
     .eq("ativo", sp.get("mostrar") !== "inativos")
     .order("posicao");
   if (sp.get("categoria")) consulta = consulta.eq("categoria_id", sp.get("categoria")!);
@@ -33,7 +32,7 @@ export async function GET(request: NextRequest) {
   return new NextResponse(csv, {
     headers: {
       "Content-Type": "text/csv; charset=utf-8",
-      "Content-Disposition": `attachment; filename="estoque-${new Date().toISOString().slice(0, 10)}.csv"`,
+      "Content-Disposition": `attachment; filename="estoque-${loja.slug}-${new Date().toISOString().slice(0, 10)}.csv"`,
     },
   });
 }

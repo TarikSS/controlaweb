@@ -1,22 +1,56 @@
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
-/** Garante que quem chamou é o lojista (admin). Use no início de toda página e ação do painel. */
-export async function requireAdmin() {
+export const COOKIE_LOJA = "loja_atual";
+
+export type Loja = { id: string; nome: string; slug: string; ativa: boolean };
+
+async function usuarioLogado(destinoSemLogin: string) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/login");
+  if (!user) redirect(destinoSemLogin);
 
   const { data: perfil, error } = await supabase.from("perfis").select("papel").eq("user_id", user.id).maybeSingle();
+  if (error) redirect(`${destinoSemLogin}?erro=perfil&detalhe=${encodeURIComponent(error.message)}`);
 
-  if (error) {
-    console.error("requireAdmin: erro ao ler perfil", error);
-    redirect(`/login?erro=perfil&detalhe=${encodeURIComponent(error.message)}`);
+  return { supabase, user, superadmin: perfil?.papel === "superadmin" };
+}
+
+/**
+ * Garante que quem chamou é lojista (dono ou equipe) da loja atual — ou superadmin.
+ * Use no início de TODA página e Server Action do painel. Toda consulta deve filtrar por `loja.id`.
+ */
+export async function requireLojista() {
+  const { supabase, user, superadmin } = await usuarioLogado("/loja");
+
+  const { data: membros } = await supabase
+    .from("loja_membros")
+    .select("papel, lojas(id, nome, slug, ativa)")
+    .eq("user_id", user.id);
+  const minhas = (membros ?? []).map((m) => m.lojas as unknown as Loja).filter(Boolean);
+
+  const escolhida = (await cookies()).get(COOKIE_LOJA)?.value;
+  let loja = minhas.find((l) => l.id === escolhida) ?? null;
+
+  // Superadmin pode abrir o painel de qualquer loja
+  if (!loja && superadmin && escolhida) {
+    const { data } = await supabase.from("lojas").select("id, nome, slug, ativa").eq("id", escolhida).maybeSingle();
+    loja = data;
   }
-  if (!perfil) redirect(`/login?erro=sem-perfil&detalhe=${encodeURIComponent(user.email ?? user.id)}`);
-  if (perfil.papel !== "admin") redirect(`/login?erro=sem-permissao&detalhe=${encodeURIComponent(`${user.email}: papel=${perfil.papel}`)}`);
+  loja ??= minhas[0] ?? null;
 
-  return { supabase, user };
+  if (!loja) redirect(superadmin ? "/admin" : `/loja?erro=sem-loja&detalhe=${encodeURIComponent(user.email ?? "")}`);
+  if (!loja.ativa && !superadmin) redirect("/loja?erro=loja-inativa");
+
+  return { supabase, user, loja, superadmin, outrasLojas: minhas.filter((l) => l.id !== loja.id) };
+}
+
+/** Garante que quem chamou é o dono da plataforma. */
+export async function requireSuperadmin() {
+  const ctx = await usuarioLogado("/loja");
+  if (!ctx.superadmin) redirect("/painel");
+  return ctx;
 }

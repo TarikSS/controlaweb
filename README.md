@@ -6,12 +6,17 @@ Estoque, PDVs por enquete no WhatsApp, cobrança e envio. Contexto completo em `
 
 ### 1. Banco (Supabase)
 1. Crie o projeto em supabase.com (região São Paulo).
-2. Abra **SQL Editor > New query**, cole todo o arquivo `supabase/migrations/0001_init.sql` e clique em **Run**.
+2. Abra **SQL Editor > New query** e rode, um de cada vez e em ordem, os arquivos de `supabase/migrations/`
+   (0001, 0002, 0003...).
 3. Em **Authentication > Users > Add user**, crie o seu usuário (e-mail e senha) e marque "Auto Confirm User".
-4. No **SQL Editor**, rode (trocando o e-mail):
+4. No **SQL Editor**, torne-se dono da plataforma e da primeira loja (trocando o e-mail):
    ```sql
-   update public.perfis set papel = 'admin'
-   where user_id = (select id from auth.users where email = 'seu@email.com');
+   insert into public.perfis (user_id, papel)
+   select id, 'superadmin' from auth.users where email = 'seu@email.com'
+   on conflict (user_id) do update set papel = 'superadmin';
+   insert into public.loja_membros (loja_id, user_id, papel)
+   select (select id from public.lojas where slug = 'minibox'), id, 'dono' from auth.users where email = 'seu@email.com'
+   on conflict do nothing;
    ```
 5. Em **Project Settings > API**, copie a *Project URL*, a chave *anon public* e a *service_role*.
 
@@ -21,7 +26,7 @@ Estoque, PDVs por enquete no WhatsApp, cobrança e envio. Contexto completo em `
 3. Clique em **Deploy**. Cada novo envio ao GitHub publica sozinho.
 
 ### 3. Primeiro teste
-Abra o endereço da Vercel, entre com o e-mail e senha do passo 1.3, crie 2 categorias, cadastre produtos com foto e exporte o CSV.
+Abra `/loja` no endereço da Vercel, entre com o e-mail e senha do passo 1.3, crie 2 categorias, cadastre produtos com foto e exporte o CSV.
 
 ## Comandos
 - `npm run dev` — rodar localmente

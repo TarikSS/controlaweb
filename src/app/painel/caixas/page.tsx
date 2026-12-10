@@ -1,4 +1,4 @@
-import { requireAdmin } from "@/lib/auth";
+import { requireLojista } from "@/lib/auth";
 import { excluirCaixa, salvarCaixa } from "./actions";
 
 type Caixa = { id: string; nome: string; altura_cm: number; largura_cm: number; comprimento_cm: number; peso_g: number };
@@ -17,8 +17,8 @@ function Campos({ c }: { c?: Caixa }) {
 }
 
 export default async function CaixasPage() {
-  const { supabase } = await requireAdmin();
-  const { data: caixas } = await supabase.from("caixas").select("*").order("nome");
+  const { supabase, loja } = await requireLojista();
+  const { data: caixas } = await supabase.from("caixas").select("*").eq("loja_id", loja.id).order("nome");
 
   return (
     <div className="max-w-4xl space-y-6">

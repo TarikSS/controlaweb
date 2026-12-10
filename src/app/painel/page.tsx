@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { requireAdmin } from "@/lib/auth";
+import { requireLojista } from "@/lib/auth";
 import { reais } from "@/lib/formato";
 
 export default async function DashboardPage() {
-  const { supabase } = await requireAdmin();
-  const { data: produtos } = await supabase.from("produtos_saldo").select("quantidade, disponivel, valor_venda").eq("ativo", true);
+  const { supabase, loja } = await requireLojista();
+  const { data: produtos } = await supabase.from("produtos_saldo").select("quantidade, disponivel, valor_venda").eq("loja_id", loja.id).eq("ativo", true);
 
   const itens = produtos?.length ?? 0;
   const unidades = produtos?.reduce((s, p) => s + p.quantidade, 0) ?? 0;

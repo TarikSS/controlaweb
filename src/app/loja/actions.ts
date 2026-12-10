@@ -1,6 +1,8 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { COOKIE_LOJA } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 
 export type EstadoLogin = { erro?: string };
@@ -18,5 +20,6 @@ export async function entrar(_: EstadoLogin, formData: FormData): Promise<Estado
 export async function sair() {
   const supabase = await createClient();
   await supabase.auth.signOut();
-  redirect("/login");
+  (await cookies()).delete(COOKIE_LOJA);
+  redirect("/loja");
 }
