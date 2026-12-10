@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { excluirProduto, salvarProduto } from "./actions";
+import { FotosInput } from "./FotosInput";
 
 export type Produto = {
   id: string;
@@ -20,7 +21,7 @@ export type Produto = {
   fotos: string[];
 };
 
-export function ProdutoForm({ produto, categorias }: { produto?: Produto; categorias: { id: string; nome: string }[] }) {
+export function ProdutoForm({ produto, categorias, lojaId }: { produto?: Produto; categorias: { id: string; nome: string }[]; lojaId: string }) {
   return (
     <div className="max-w-3xl space-y-4">
       <form action={salvarProduto} className="cartao space-y-5 p-6">
@@ -81,18 +82,7 @@ export function ProdutoForm({ produto, categorias }: { produto?: Produto; catego
 
         <div>
           <label className="rotulo">Fotos</label>
-          {produto?.fotos?.length ? (
-            <div className="mb-3 flex flex-wrap gap-3">
-              {produto.fotos.map((url) => (
-                <label key={url} className="flex flex-col items-center gap-1 text-xs text-zinc-500">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={url} alt="" className="h-24 w-24 rounded-lg border object-cover" />
-                  <span><input type="checkbox" name="fotos_mantidas" value={url} defaultChecked /> manter</span>
-                </label>
-              ))}
-            </div>
-          ) : null}
-          <input className="campo" type="file" name="fotos_novas" accept="image/*" multiple />
+          <FotosInput lojaId={lojaId} iniciais={produto?.fotos ?? []} />
         </div>
 
         <label className="flex items-center gap-2 text-sm">

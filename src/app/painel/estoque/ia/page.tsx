@@ -1,0 +1,21 @@
+import Link from "next/link";
+import { requireLojista } from "@/lib/auth";
+import { CadastroPorFoto } from "./CadastroPorFoto";
+
+export default async function CadastroIAPage() {
+  const { supabase, loja } = await requireLojista();
+  const { data: categorias } = await supabase.from("categorias").select("id, nome").eq("loja_id", loja.id).order("ordem").order("nome");
+
+  return (
+    <div className="max-w-4xl space-y-5">
+      <div>
+        <h1 className="text-2xl font-semibold">Cadastro por foto</h1>
+        <p className="text-sm text-zinc-500">
+          Tire ou escolha as fotos: a IA sugere nome, descrição e categoria. Você confere, informa o valor e salva.
+          Ajuste o estilo das descrições em <Link href="/painel/configuracoes/ia" className="text-emerald-700 underline">Configurações da IA</Link>.
+        </p>
+      </div>
+      <CadastroPorFoto lojaId={loja.id} categorias={categorias ?? []} />
+    </div>
+  );
+}

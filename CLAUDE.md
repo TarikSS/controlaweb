@@ -7,6 +7,14 @@ Genérica: vende qualquer produto; categorias criadas pelo lojista. Sem gamifica
 MULTI-LOJA: cada loja tem estoque, PDVs, vendas, WhatsApp, Mercado Pago e SuperFrete próprios.
 A conta do CLIENTE é única e vale para todas as lojas (pedidos e cofre separados por loja).
 
+## Princípios de produto (o objetivo é controle e vendas no WhatsApp, não copiar o Trading Stock)
+1. Menos trabalho manual: tudo o que o lojista repete deve dar para fazer em lote (cadastro por foto, cobrança, etiquetas).
+2. O painel mostra o que fazer hoje (pagamentos a conferir, envios a etiquetar, atrasados), não só relatórios.
+3. Celular primeiro: o lojista opera pelo celular durante o leilão. Toda tela precisa funcionar bem em tela pequena.
+4. WhatsApp é a parte mais frágil: proteger o número (ritmo de envio, nada automático no privado) e registrar tudo no log.
+5. O lojista não configura tecnologia: a chave da IA é da plataforma (ANTHROPIC_API_KEY); ele só ajusta o estilo do texto.
+6. Fotos são reduzidas no navegador e enviadas direto ao Storage (a Vercel recusa envios acima de 4,5 MB).
+
 ## Três portas de entrada
 - `/loja` — login do lojista (e-mail e senha). Leva ao `/painel` da loja.
 - `/entrar` — login do cliente (telefone + código no WhatsApp, Fase 5).
@@ -59,7 +67,9 @@ Ela usa security_invoker: para o catálogo público (fase 7) criar uma função 
 ## Fases
 - [x] Fase 1 — base e estoque: login do lojista, categorias, caixas, produtos com fotos, estoque com filtros e exportação CSV,
       faixas de enquete com prévia, regras de enquete/apuração com testes.
-- [ ] Fase 2 — IA nas fotos (Claude lê a foto e sugere nome, descrição, categoria, atributos)
+- [x] Fase 2 — cadastro por foto com IA (/painel/estoque/ia): até 3 fotos analisadas em paralelo, revisão e salvamento em lote;
+      estilo das descrições por loja (configuracoes.ia_instrucoes); lib em src/lib/ia/descrever.ts (structured outputs).
+      Fotos do formulário de produto agora vão direto do navegador ao Storage (src/lib/fotos.ts).
 - [ ] Fase 3 — WhatsApp (Evolution API): conexão, grupos, envio de foto/enquete, webhook de votos. TESTAR CEDO se vem telefone ou LID.
 - [ ] Fase 4 — PDVs: assistente, disparo agendado, encerramento, apuração, retorno ao estoque, log
 - [ ] Fase 5 — área do comprador e Mercado Pago

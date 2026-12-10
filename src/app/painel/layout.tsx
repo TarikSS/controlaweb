@@ -26,7 +26,7 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
     titulo: "Produtos",
     itens: [
       { href: "/painel/estoque", nome: "Estoque" },
-      { href: "#", nome: "Cadastro por foto (IA)", embreve: "Fase 2" },
+      { href: "/painel/estoque/ia", nome: "Cadastro por foto (IA)" },
       { href: "/painel/categorias", nome: "Categorias" },
       { href: "/painel/caixas", nome: "Caixas de envio" },
     ],
@@ -35,7 +35,8 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
     titulo: "Configurações",
     itens: [
       { href: "/painel/configuracoes/enquetes", nome: "Enquetes e leilão" },
-      { href: "#", nome: "Pagamento, frete e IA", embreve: "Fases 2, 5 e 6" },
+      { href: "/painel/configuracoes/ia", nome: "IA nas descrições" },
+      { href: "#", nome: "Pagamento e frete", embreve: "Fases 5 e 6" },
     ],
   },
 ];

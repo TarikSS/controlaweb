@@ -7,7 +7,7 @@ export default async function NovoProdutoPage() {
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold">Novo produto</h1>
-      <ProdutoForm categorias={categorias ?? []} />
+      <ProdutoForm categorias={categorias ?? []} lojaId={loja.id} />
     </div>
   );
 }

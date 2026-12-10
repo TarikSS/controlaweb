@@ -31,32 +31,17 @@ export async function salvarProduto(formData: FormData) {
     if (!cat) throw new Error("Categoria inválida para esta loja");
   }
 
-  // Fotos atuais que continuam (as desmarcadas são removidas)
-  const fotosMantidas = formData.getAll("fotos_mantidas").map(String);
+  // URLs das fotos, já enviadas pelo navegador direto ao Storage. Só aceita fotos da pasta desta loja.
+  const prefixo = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/storage/v1/object/public/produtos/${loja.id}/`;
+  const fotos = formData.getAll("fotos").map(String).filter((u) => u.startsWith(prefixo));
 
-  let produtoId = id;
   if (id) {
-    const { error } = await supabase.from("produtos").update(dados).eq("loja_id", loja.id).eq("id", id);
+    const { error } = await supabase.from("produtos").update({ ...dados, fotos }).eq("loja_id", loja.id).eq("id", id);
     if (error) throw new Error(error.message);
   } else {
-    const { data, error } = await supabase.from("produtos").insert({ ...dados, loja_id: loja.id }).select("id").single();
+    const { error } = await supabase.from("produtos").insert({ ...dados, fotos, loja_id: loja.id });
     if (error) throw new Error(error.message);
-    produtoId = data.id;
   }
-
-  // Upload das fotos novas
-  const novas: string[] = [];
-  for (const arquivo of formData.getAll("fotos_novas")) {
-    if (!(arquivo instanceof File) || arquivo.size === 0) continue;
-    const ext = (arquivo.name.split(".").pop() || "jpg").toLowerCase();
-    // pasta por loja: a regra de segurança das fotos confere o primeiro nível do caminho
-    const caminho = `${loja.id}/${produtoId}/${crypto.randomUUID()}.${ext}`;
-    const { error } = await supabase.storage.from("produtos").upload(caminho, arquivo, { contentType: arquivo.type });
-    if (error) throw new Error(`Falha ao enviar foto: ${error.message}`);
-    novas.push(supabase.storage.from("produtos").getPublicUrl(caminho).data.publicUrl);
-  }
-
-  await supabase.from("produtos").update({ fotos: [...fotosMantidas, ...novas] }).eq("loja_id", loja.id).eq("id", produtoId);
 
   revalidatePath("/painel/estoque");
   redirect("/painel/estoque");

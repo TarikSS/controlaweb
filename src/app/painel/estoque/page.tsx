@@ -55,7 +55,8 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
         <h1 className="text-2xl font-semibold">Estoque</h1>
         <div className="flex gap-2">
           <a className="botao-sec" href={`/painel/estoque/exportar?${new URLSearchParams({ categoria, busca, mostrar })}`}>Exportar CSV</a>
-          <Link className="botao" href="/painel/estoque/novo">+ Novo produto</Link>
+          <Link className="botao-sec" href="/painel/estoque/novo">+ Novo produto</Link>
+          <Link className="botao" href="/painel/estoque/ia">Cadastrar por foto (IA)</Link>
         </div>
       </div>
 

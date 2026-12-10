@@ -16,7 +16,7 @@ export default async function EditarProdutoPage({ params }: PageProps<"/painel/e
       <h1 className="text-2xl font-semibold">
         Editar produto <span className="text-base font-normal text-zinc-400">#{produto.codigo}</span>
       </h1>
-      <ProdutoForm produto={produto} categorias={categorias ?? []} />
+      <ProdutoForm produto={produto} categorias={categorias ?? []} lojaId={loja.id} />
     </div>
   );
 }
