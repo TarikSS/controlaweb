@@ -1,36 +1,29 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ControlaWeb
 
-## Getting Started
+Estoque, PDVs por enquete no WhatsApp, cobrança e envio. Contexto completo em `CLAUDE.md`.
 
-First, run the development server:
+## Primeira instalação
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 1. Banco (Supabase)
+1. Crie o projeto em supabase.com (região São Paulo).
+2. Abra **SQL Editor > New query**, cole todo o arquivo `supabase/migrations/0001_init.sql` e clique em **Run**.
+3. Em **Authentication > Users > Add user**, crie o seu usuário (e-mail e senha) e marque "Auto Confirm User".
+4. No **SQL Editor**, rode (trocando o e-mail):
+   ```sql
+   update public.perfis set papel = 'admin'
+   where user_id = (select id from auth.users where email = 'seu@email.com');
+   ```
+5. Em **Project Settings > API**, copie a *Project URL*, a chave *anon public* e a *service_role*.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Site (Vercel)
+1. Em vercel.com, **Add New > Project**, escolha o repositório `controlaweb`.
+2. Em **Environment Variables**, cadastre as três variáveis do `.env.example`.
+3. Clique em **Deploy**. Cada novo envio ao GitHub publica sozinho.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Primeiro teste
+Abra o endereço da Vercel, entre com o e-mail e senha do passo 1.3, crie 2 categorias, cadastre produtos com foto e exporte o CSV.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Comandos
+- `npm run dev` — rodar localmente
+- `npm test` — testes das regras de negócio
+- `npm run build` — conferir se compila
