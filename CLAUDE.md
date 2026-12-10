@@ -23,6 +23,18 @@ A conta do CLIENTE é única e vale para todas as lojas (pedidos e cofre separad
 - Claude: chave e modelo da loja; ANTHROPIC_API_KEY da Vercel é só reserva enquanto a loja não configura a dela.
 - Webhook do Mercado Pago (Fase 5): `/api/webhooks/mercadopago/<loja_id>`.
 
+## Planos da plataforma (0005_planos.sql)
+- Básico até R$ 10 mil/mês = R$ 69 · Crescimento até R$ 50 mil = R$ 149 · Profissional até R$ 100 mil = R$ 199 · Ilimitado = R$ 299.
+- Faturamento = TODAS as vendas registradas no mês do calendário (Brasília), pagas ou não; exceto status 'reservado'.
+  Função `faturamento_lojas(inicio, fim)` (security invoker). Regras puras em `src/lib/regras/planos.ts`.
+- Passou do limite: NÃO bloqueia (nunca travar loja no meio de leilão). Aviso no painel a partir de 80% e plano indicado.
+- Assinatura recorrente no Mercado Pago DA PLATAFORMA (env MP_PLATAFORMA_ACCESS_TOKEN / MP_PLATAFORMA_WEBHOOK_SECRET),
+  `/preapproval` com status pending -> lojista paga no init_point. Webhook `/api/webhooks/assinatura` consulta o MP.
+- Troca de plano: nova assinatura fica em `assinatura_pendente_mp_id`/`plano_pendente_id`; só quando autorizada vira a
+  vigente e a antiga é cancelada (quem desiste no checkout não fica sem plano).
+- Lojista não pode alterar plano/isenção/status pela API (sem grant de update em lojas); só servidor e superadmin.
+- Loja `isenta` não paga (MiniBox). /admin mostra vendas do mês por loja, receita mensal, lojas acima do plano.
+
 ## Três portas de entrada
 - `/loja` — login do lojista (e-mail e senha). Leva ao `/painel` da loja.
 - `/entrar` — login do cliente (telefone + código no WhatsApp, Fase 5).

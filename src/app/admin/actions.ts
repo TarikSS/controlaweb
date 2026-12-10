@@ -79,3 +79,16 @@ export async function abrirPainel(formData: FormData) {
   (await cookies()).set(COOKIE_LOJA, String(formData.get("loja_id")), { httpOnly: true, sameSite: "lax", path: "/" });
   redirect("/painel");
 }
+
+/** Troca manual do plano (ex.: cortesia, negociação). A cobrança no Mercado Pago não muda sozinha. */
+export async function definirPlano(formData: FormData) {
+  await requireSuperadmin();
+  await createAdminClient().from("lojas").update({ plano_id: String(formData.get("plano_id")) }).eq("id", String(formData.get("loja_id")));
+  revalidatePath("/admin");
+}
+
+export async function alternarIsencao(formData: FormData) {
+  await requireSuperadmin();
+  await createAdminClient().from("lojas").update({ isenta: formData.get("isenta") !== "true" }).eq("id", String(formData.get("loja_id")));
+  revalidatePath("/admin");
+}

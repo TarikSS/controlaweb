@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireLojista } from "@/lib/auth";
 import { sair } from "@/app/loja/actions";
 import { trocarLoja } from "./actions";
+import { mesAtualBrasilia, situacaoPlano, type Plano } from "@/lib/regras/planos";
 
 // O menu cresce a cada fase (ver CLAUDE.md). Itens "em breve" mostram o que vem a seguir.
 const menu: { titulo: string; itens: { href: string; nome: string; embreve?: string }[] }[] = [
@@ -36,12 +37,14 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
     itens: [
       { href: "/painel/configuracoes/integracoes", nome: "Integrações (APIs)" },
       { href: "/painel/configuracoes/enquetes", nome: "Enquetes e leilão" },
+      { href: "/painel/assinatura", nome: "Minha assinatura" },
     ],
   },
 ];
 
 export default async function PainelLayout({ children }: LayoutProps<"/painel">) {
-  const { user, loja, superadmin, outrasLojas } = await requireLojista();
+  const { supabase, user, loja, superadmin, outrasLojas } = await requireLojista();
+  const aviso = await avisoDaAssinatura(supabase, loja.id);
 
   return (
     <div className="flex min-h-screen">
@@ -90,7 +93,34 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
           </form>
         </div>
       </aside>
-      <main className="min-w-0 flex-1 p-8">{children}</main>
+      <main className="min-w-0 flex-1 p-8">
+        {aviso && (
+          <Link href="/painel/assinatura" className="mb-6 block rounded-lg bg-amber-50 p-3 text-sm text-amber-900 hover:bg-amber-100">
+            {aviso} <span className="underline">Ver assinatura</span>
+          </Link>
+        )}
+        {children}
+      </main>
     </div>
   );
+}
+
+async function avisoDaAssinatura(supabase: Awaited<ReturnType<typeof requireLojista>>["supabase"], lojaId: string): Promise<string | null> {
+  const { data: l } = await supabase.from("lojas").select("plano_id, isenta, assinatura_status").eq("id", lojaId).single();
+  if (!l || l.isenta) return null;
+  if (l.assinatura_status === "pausada" || l.assinatura_status === "cancelada") return "Sua assinatura está com problema no pagamento.";
+  if (l.assinatura_status === "sem_assinatura") return "Sua loja ainda não tem um plano assinado.";
+  const mes = mesAtualBrasilia();
+  const [{ data: planosRaw }, { data: fat }] = await Promise.all([
+    supabase.from("planos").select("id, nome, limite_mensal, preco, ordem").order("ordem"),
+    supabase.rpc("faturamento_lojas", { p_inicio: mes.inicio, p_fim: mes.fim }),
+  ]);
+  const planos: Plano[] = (planosRaw ?? []).map((p) => ({ ...p, limite_mensal: p.limite_mensal === null ? null : Number(p.limite_mensal), preco: Number(p.preco) }));
+  const plano = planos.find((p) => p.id === l.plano_id);
+  if (!plano) return null;
+  const total = Number((fat ?? []).find((f: { loja_id: string }) => f.loja_id === lojaId)?.total ?? 0);
+  const sit = situacaoPlano(total, plano, planos);
+  if (sit.nivel === "excedido") return `Seu faturamento do mês passou do limite do plano ${plano.nome}. Plano indicado: ${sit.planoIdeal.nome}.`;
+  if (sit.nivel === "atencao") return `Você já usou ${Math.round(sit.percentual!)}% do limite do plano ${plano.nome} neste mês.`;
+  return null;
 }
