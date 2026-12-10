@@ -66,3 +66,11 @@ export function apurar(entrada: EntradaApuracao): Vencedor[] {
 
   return candidatos.slice(0, qtd);
 }
+
+/** Linha da tabela "votos" (cada troca de voto é uma linha). */
+export type LinhaVoto = { telefone: string; nome_whatsapp?: string | null; opcao_index: number | null; votado_em: string };
+
+/** Converte o histórico de votos do banco nos eventos que a apuração usa. */
+export function eventosDoBanco(linhas: LinhaVoto[]): EventoVoto[] {
+  return linhas.map((l) => ({ telefone: l.telefone, nome: l.nome_whatsapp ?? null, opcaoIndex: l.opcao_index, votadoEm: new Date(l.votado_em) }));
+}

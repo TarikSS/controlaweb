@@ -98,7 +98,14 @@ Ela usa security_invoker: para o catálogo público (fase 7) criar uma função 
       Leitor de votos tolerante a formatos (src/lib/whatsapp/votos.ts): rótulo, objeto {name} ou hash SHA-256;
       telefone via participantAlt/participantPn, senão guarda o LID. NO PRIMEIRO TESTE REAL: conferir no diagnóstico o
       formato do voto e se vem telefone ou LID, e ajustar o leitor + testes.
-- [ ] Fase 4 — PDVs: assistente, disparo agendado, encerramento, apuração, retorno ao estoque, log
+- [~] Fase 4 — PDVs (código pronto, falta teste real junto com o WhatsApp): /painel/pdvs (abas por status, criação com
+      atalhos de data), /painel/pdvs/[id] (adicionar produtos com saldo, iniciar/encerrar agora, reenviar erros, lance
+      atual ao vivo, vencedores, log), /resultados/[id] público (primeiro nome + final do telefone).
+      Motor src/lib/pdv/motor.ts chamado a cada minuto por pg_cron+pg_net (0008_agendamento.sql) em /api/cron/pdvs?token=
+      (env CRON_TOKEN): abre agendados, mensagem de abertura, lotes de 6 itens com reserva SKIP LOCKED
+      (reservar_itens_envio), orçamento de 200 s; encerra com trava em encerrado_em, apura (regras/apuracao.ts), cria
+      compradores (telefone ou lid:) e vendas pendentes com prazo, devolve não vendidos, manda link no grupo.
+      Leilão com N unidades = N itens de 1 unidade. Datas de formulário = horário de Brasília (regras/datas.ts).
 - [ ] Fase 5 — área do comprador e Mercado Pago
 - [ ] Fase 6 — cofre e envio (SuperFrete)
 - [ ] Fase 7 — catálogo público
