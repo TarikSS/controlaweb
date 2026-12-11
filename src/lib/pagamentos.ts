@@ -99,6 +99,10 @@ export async function aplicarPagamentoMP(admin: Admin, lojaId: string, mp: Pagam
       const expira = Number.isFinite(dias) && dias > 0 ? new Date(Date.now() + dias * 86400_000).toISOString() : null;
       if (vendas?.length) await admin.from("cofre_itens").upsert(vendas.map((v) => ({ venda_id: v.id, expira_em: expira })), { onConflict: "venda_id", ignoreDuplicates: true });
       await admin.from("log_eventos").insert({ loja_id: lojaId, tipo: "pagamento_aprovado", detalhes: { pagamento: pag.id, vendas: vendas?.length ?? 0, mp: mp.id } });
+      // Pago depois que a reserva caiu (ou a venda foi cancelada): o lojista precisa resolver (entregar ou devolver)
+      if ((vendas?.length ?? 0) < (pag.venda_ids?.length ?? 0)) {
+        await admin.from("log_eventos").insert({ loja_id: lojaId, tipo: "pagamento_sem_venda", detalhes: { pagamento: pag.id, esperadas: pag.venda_ids.length, aplicadas: vendas?.length ?? 0, mp: mp.id } });
+      }
     } else if (pag.envio_id) {
       await admin.from("envios").update({ status: "pago" }).eq("id", pag.envio_id).eq("status", "aguardando_pagamento");
       await admin.from("log_eventos").insert({ loja_id: lojaId, tipo: "frete_pago", detalhes: { pagamento: pag.id, envio: pag.envio_id } });

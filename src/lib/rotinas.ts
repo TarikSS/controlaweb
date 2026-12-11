@@ -39,18 +39,17 @@ export async function processarFila(limiteMs = 80_000) {
   return enviados;
 }
 
-/** Libera reservas do catálogo não pagas em 15 minutos (o produto volta a ficar disponível). */
+/** Libera reservas do catálogo não pagas em 15 minutos (espera o Pix vencer se já foi gerado). */
 export async function liberarReservas() {
-  const admin = createAdminClient();
-  const limite = new Date(Date.now() - 15 * 60_000).toISOString();
-  const { data } = await admin.from("vendas").delete().eq("status", "reservado").lt("criado_em", limite).select("id");
-  return data?.length ?? 0;
+  const { data } = await createAdminClient().rpc("liberar_reservas");
+  return (data as number) ?? 0;
 }
 
 export async function rotinasDoMinuto() {
   const admin = createAdminClient();
   const r: Record<string, number | string> = {};
   try { r.atrasados = (await admin.rpc("marcar_atrasados")).data ?? 0; } catch (e) { r.atrasados = (e as Error).message; }
+  try { r.cofreExpirado = (await admin.rpc("expirar_cofre")).data ?? 0; } catch (e) { r.cofreExpirado = (e as Error).message; }
   try { r.reservasLiberadas = await liberarReservas(); } catch (e) { r.reservasLiberadas = (e as Error).message; }
   try { r.pagamentosConferidos = await conferirPendentes(gerarEtiqueta); } catch (e) { r.pagamentosConferidos = (e as Error).message; }
   try { r.mensagens = await processarFila(); } catch (e) { r.mensagens = (e as Error).message; }

@@ -13,7 +13,12 @@ const hash = (telefone: string, codigo: string) =>
   createHmac("sha256", process.env.SUPABASE_SERVICE_ROLE_KEY ?? "x").update(`${telefone}:${codigo}`).digest("hex");
 
 /** Escolhe por qual número de WhatsApp mandar o código: o da loja onde o cliente comprou por último. */
-async function instanciaParaCliente(admin: ReturnType<typeof createAdminClient>, telefone: string) {
+async function instanciaParaCliente(admin: ReturnType<typeof createAdminClient>, telefone: string, lojaSlug?: string) {
+  // Veio do catálogo de uma loja: usa o número dessa loja (cliente novo ainda não tem compras)
+  if (lojaSlug) {
+    const { data: l } = await admin.from("lojas").select("whatsapp_instancia, whatsapp_status").eq("slug", lojaSlug).eq("catalogo_ativo", true).maybeSingle();
+    if (l?.whatsapp_instancia && l.whatsapp_status === "conectado") return l.whatsapp_instancia;
+  }
   const { data: comprador } = await admin.from("compradores").select("id").eq("telefone", telefone).maybeSingle();
   if (comprador) {
     const { data: vendas } = await admin.from("vendas").select("lojas(whatsapp_instancia, whatsapp_status)").eq("comprador_id", comprador.id).order("criado_em", { ascending: false }).limit(20);
@@ -37,7 +42,12 @@ export async function entrar(estado: EstadoEntrar, f: FormData): Promise<EstadoE
     const { count } = await admin.from("login_codigos").select("id", { count: "exact", head: true }).eq("telefone", telefone).gte("criado_em", desde);
     if ((count ?? 0) >= 3) return { etapa: "codigo", telefone, erro: "Muitos pedidos de código. Espere 15 minutos." };
 
-    const instancia = await instanciaParaCliente(admin, telefone);
+    // trava geral contra uso abusivo (muitos números pedindo código): protege o WhatsApp das lojas
+    const umaHora = new Date(Date.now() - 60 * 60_000).toISOString();
+    const { count: total } = await admin.from("login_codigos").select("id", { count: "exact", head: true }).gte("criado_em", umaHora);
+    if ((total ?? 0) >= 120) return { etapa: "telefone", erro: "Muitos acessos agora. Tente de novo em alguns minutos." };
+
+    const instancia = await instanciaParaCliente(admin, telefone, String(f.get("loja") ?? "") || undefined);
     if (!instancia) return { etapa: "telefone", erro: "Não encontramos compras com este número. Confira o número usado no grupo." };
 
     const codigo = String(randomInt(0, 1_000_000)).padStart(6, "0");
@@ -86,7 +96,8 @@ export async function entrar(estado: EstadoEntrar, f: FormData): Promise<EstadoE
   const { error: e2 } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: link.properties.hashed_token });
   if (e2) return { etapa: "codigo", telefone, erro: "Não consegui abrir sua sessão. Tente de novo." };
 
-  redirect("/cliente");
+  const voltar = String(f.get("voltar") ?? "");
+  redirect(/^\/c\/[a-z0-9-]+(\/carrinho)?$/.test(voltar) ? voltar : "/cliente");
 }
 
 export async function sairCliente() {

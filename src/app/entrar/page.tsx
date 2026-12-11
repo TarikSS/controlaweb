@@ -1,10 +1,11 @@
 "use client";
 
-import { useActionState } from "react";
+import { use, useActionState } from "react";
 import Link from "next/link";
 import { entrar, type EstadoEntrar } from "./actions";
 
-export default function EntrarCliente() {
+export default function EntrarCliente({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const sp = use(searchParams);
   const [e, acao, pendente] = useActionState<EstadoEntrar, FormData>(entrar, { etapa: "telefone" });
 
   return (
@@ -15,6 +16,8 @@ export default function EntrarCliente() {
           <p className="text-sm text-zinc-500">Área do cliente: pedidos, pagamentos, cofre e envios</p>
         </div>
 
+        <input type="hidden" name="voltar" value={String(sp.voltar ?? "")} />
+        <input type="hidden" name="loja" value={String(sp.loja ?? "")} />
         {e.etapa === "telefone" ? (
           <div>
             <label className="rotulo" htmlFor="telefone">Seu WhatsApp (o mesmo que você usa no grupo)</label>

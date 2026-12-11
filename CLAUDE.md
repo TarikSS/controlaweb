@@ -115,8 +115,18 @@ Ela usa security_invoker: para o catálogo público (fase 7) criar uma função 
       (um texto por cliente com TODAS as pendências, em fila_whatsapp, pula quem só tem LID), marcar pago, não efetuado.
       Rotinas do minuto (src/lib/rotinas.ts): marcar_atrasados, conferir pagamentos, liberar reservas de 15 min,
       fila de mensagens (5 por minuto, pausa de 6 a 12 s, só com WhatsApp conectado).
-- [ ] Fase 6 — cofre e envio (SuperFrete)
-- [ ] Fase 7 — catálogo público
+- [x] Fase 6 — cofre e envio (código pronto, teste real no final): /cliente/cofre (itens por loja, escolhe endereço,
+      cota no SuperFrete com a menor caixa — regras/caixas.ts —, cria envio e paga o frete), /cliente/envios (rastreio,
+      cancelar envio não pago devolve ao cofre). Frete pago -> etiqueta emitida sozinha (src/lib/envios.ts gerarEtiqueta,
+      usa o saldo da carteira SuperFrete da loja). /painel/envios: A etiquetar, A postar (imprimir em lote via /tag/print —
+      endpoint NÃO verificado, com mensagem de reserva —, postado, rastreio pela fila), A caminho, Cofre dos clientes.
+      Prazo de guarda: configuracoes.cofre_retencao_dias -> expirar_cofre() no cron (só marca, não devolve).
+- [x] Fase 7 — catálogo público (0010_catalogo.sql): /c/<slug> (lido no servidor com service role, só ativos com saldo),
+      carrinho no localStorage do aparelho, /c/<slug>/carrinho -> reservar_catalogo() (trava FOR UPDATE, vendas
+      'reservado' origem catalogo, prazo 15 min) e pagamento na hora. liberar_reservas() no cron apaga reservas vencidas,
+      mas espera o Pix (35 min) se já foi gerado; pago sem venda -> log 'pagamento_sem_venda'. Login vindo do catálogo
+      usa o WhatsApp da loja (/entrar?voltar=&loja=). Liga/desliga e recado em /painel/configuracoes/catalogo
+      (policy lojas_dono_altera + grant só de nome/catalogo_*).
 - [ ] Fase 8 — dashboard, financeiro, ban list
 - [ ] Fase 9 — operação em paralelo com o Trading Stock
 

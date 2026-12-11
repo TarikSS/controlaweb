@@ -18,7 +18,7 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
     itens: [
       { href: "/painel/pdvs", nome: "PDVs (leilões e vendas)" },
       { href: "/painel/financeiro", nome: "Financeiro e cobrança" },
-      { href: "#", nome: "Cofre e envios", embreve: "Fase 6" },
+      { href: "/painel/envios", nome: "Cofre e envios" },
       { href: "#", nome: "Compradores e Ban List", embreve: "Fase 8" },
     ],
   },
@@ -36,6 +36,7 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
     itens: [
       { href: "/painel/configuracoes/integracoes", nome: "Integrações (APIs)" },
       { href: "/painel/configuracoes/enquetes", nome: "Enquetes e leilão" },
+      { href: "/painel/configuracoes/catalogo", nome: "Catálogo online" },
       { href: "/painel/assinatura", nome: "Minha assinatura" },
     ],
   },

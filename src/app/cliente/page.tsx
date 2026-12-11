@@ -17,7 +17,7 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
   const { data } = await admin.from("vendas")
     .select("id, valor, status, prazo, criado_em, loja_id, lojas(nome), produtos(nome, fotos)")
     .eq("comprador_id", comprador.id)
-    .in("status", historico ? ["pago", "nao_efetuado"] : ["pendente", "atrasado"])
+    .in("status", historico ? ["pago", "nao_efetuado"] : ["reservado", "pendente", "atrasado"])
     .order("criado_em", { ascending: false }).limit(300);
   const vendas = (data ?? []) as unknown as Venda[];
   const porLoja = Object.values(vendas.reduce<Record<string, { nome: string; id: string; itens: Venda[] }>>((m, v) => {
@@ -55,8 +55,8 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
                 {v.produtos?.fotos?.[0] && <img src={v.produtos.fotos[0]} alt="" className="h-12 w-12 rounded object-cover" />}
                 <span className="flex-1">
                   {v.produtos?.nome}
-                  <span className={`block text-xs ${v.status === "atrasado" ? "text-red-600" : "text-zinc-400"}`}>
-                    {v.status === "atrasado" ? `Atrasado (prazo era ${dataHoraBR(v.prazo)})` : v.status === "pendente" ? (v.prazo ? `Pagar até ${dataHoraBR(v.prazo)}` : "Aguardando pagamento") : v.status === "pago" ? "Pago" : "Cancelado"}
+                  <span className={`block text-xs ${v.status === "reservado" ? `Compra no catálogo: reservado até ${dataHoraBR(v.prazo)}` : v.status === "atrasado" ? "text-red-600" : "text-zinc-400"}`}>
+                    {v.status === "reservado" ? `Compra no catálogo: reservado até ${dataHoraBR(v.prazo)}` : v.status === "atrasado" ? `Atrasado (prazo era ${dataHoraBR(v.prazo)})` : v.status === "pendente" ? (v.prazo ? `Pagar até ${dataHoraBR(v.prazo)}` : "Aguardando pagamento") : v.status === "pago" ? "Pago" : "Cancelado"}
                   </span>
                 </span>
                 <span className="font-medium">{reais(Number(v.valor))}</span>
