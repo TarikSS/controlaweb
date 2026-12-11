@@ -123,3 +123,25 @@ export async function enviarTeste(_: ResultadoTeste, formData: FormData): Promis
     return { erro: (e as Error).message };
   }
 }
+
+/** Aviso no grupo (ex.: "leilão começa às 20h"), com opção de marcar todos os participantes. */
+export async function avisarGrupo(_: ResultadoTeste, formData: FormData): Promise<ResultadoTeste> {
+  try {
+    const { supabase, loja, admin, instancia } = await instanciaDaLoja();
+    if (!instancia) return { erro: "Conecte o WhatsApp primeiro." };
+    const texto = String(formData.get("texto") ?? "").trim();
+    if (!texto) return { erro: "Escreva a mensagem." };
+    const ids = formData.getAll("grupo_id").map(String);
+    const { data: grupos } = await supabase.from("grupos_whatsapp").select("jid_grupo, apelido, nome").eq("loja_id", loja.id).in("id", ids);
+    if (!grupos?.length) return { erro: "Escolha pelo menos um grupo." };
+    const mencionarTodos = formData.get("todos") === "on";
+    for (const [i, g] of grupos.entries()) {
+      if (i > 0) await wa.pausa(4000, 8000);
+      await wa.enviarTexto(instancia, g.jid_grupo, texto, { mencionarTodos });
+    }
+    await admin.from("log_eventos").insert({ loja_id: loja.id, tipo: "aviso_grupo", detalhes: { grupos: grupos.map((g) => g.apelido ?? g.nome), mencionarTodos, texto: texto.slice(0, 200) } });
+    return { ok: `Aviso enviado para ${grupos.length} grupo(s).` };
+  } catch (e) {
+    return { erro: (e as Error).message };
+  }
+}

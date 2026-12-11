@@ -84,8 +84,11 @@ export async function listarGrupos(instancia: string): Promise<Grupo[]> {
 
 type Enviada = { key?: { id?: string } };
 
-export async function enviarTexto(instancia: string, destino: string, texto: string) {
-  return chamar<Enviada>(`/message/sendText/${instancia}`, { method: "POST", body: JSON.stringify({ number: destino, text: texto }) });
+export async function enviarTexto(instancia: string, destino: string, texto: string, opcoes?: { mencionarTodos?: boolean }) {
+  return chamar<Enviada>(`/message/sendText/${instancia}`, {
+    method: "POST",
+    body: JSON.stringify({ number: destino, text: texto, ...(opcoes?.mencionarTodos ? { mentionsEveryOne: true } : {}) }),
+  });
 }
 
 export async function enviarImagem(instancia: string, destino: string, urlImagem: string, legenda: string) {

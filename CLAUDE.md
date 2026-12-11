@@ -82,7 +82,7 @@ Documento de requisitos completo: https://claude.ai/artifact/E5XRQyPGBYc7yVcck22
 
 ## Saldo do estoque
 View `produtos_saldo`: disponivel = quantidade - vendas (exceto nao_efetuado) - ofertas em PDV em preparação/execução.
-Ela usa security_invoker: para o catálogo público (fase 7) criar uma função security definer, porque visitante não lê vendas.
+Ela usa security_invoker: o catálogo público lê com a service role no servidor (visitante não lê vendas).
 
 ## Fases
 - [x] Fase 1 — base e estoque: login do lojista, categorias, caixas, produtos com fotos, estoque com filtros e exportação CSV,
@@ -127,7 +127,10 @@ Ela usa security_invoker: para o catálogo público (fase 7) criar uma função 
       mas espera o Pix (35 min) se já foi gerado; pago sem venda -> log 'pagamento_sem_venda'. Login vindo do catálogo
       usa o WhatsApp da loja (/entrar?voltar=&loja=). Liga/desliga e recado em /painel/configuracoes/catalogo
       (policy lojas_dono_altera + grant só de nome/catalogo_*).
-- [ ] Fase 8 — dashboard, financeiro, ban list
+- [x] Fase 8 — /painel mostra "O que fazer" (WhatsApp caído, pagamento sem venda, etiqueta com erro, atrasados, pacotes
+      a postar, PDVs do dia, mensagens com erro), primeiros passos que somem quando prontos e números do mês.
+      /painel/compradores (ranking, em aberto, quantas vezes não pagou, histórico em /[id], banir/desbanir) e Ban List
+      (loja_banidos; aceita lid:). Aviso no grupo com @todos (mentionsEveryOne) em /painel/whatsapp.
 - [ ] Fase 9 — operação em paralelo com o Trading Stock
 
 ## Ambiente de desenvolvimento

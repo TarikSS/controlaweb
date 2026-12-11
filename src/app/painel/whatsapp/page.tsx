@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireLojista } from "@/lib/auth";
 import { createAdminClient } from "@/lib/supabase/server";
 import { Dica } from "@/components/Dica";
+import { AvisoGrupo } from "./AvisoGrupo";
 import { desconectarWhatsapp, removerGrupo, salvarApelido } from "./actions";
 import { Conexao } from "./Conexao";
 import { BuscarGrupos } from "./Grupos";
@@ -84,6 +85,17 @@ export default async function WhatsappPage() {
         </ul>
         {conectado && <BuscarGrupos registrados={(grupos ?? []).map((g) => g.jid_grupo)} />}
       </section>
+
+      {/* AVISO NO GRUPO */}
+      {conectado && !!grupos?.length && (
+        <section className="cartao space-y-4 p-5">
+          <h2 className="text-lg font-semibold">Aviso no grupo</h2>
+          <Dica titulo="Quando usar">
+            <p>Para chamar o pessoal antes de um leilão, avisar sobre o catálogo ou lembrar do prazo de pagamento. Vai para os grupos marcados, com uma pausa entre um grupo e outro.</p>
+          </Dica>
+          <AvisoGrupo grupos={grupos.map((g) => ({ id: g.id, nome: g.apelido ?? g.nome ?? g.jid_grupo }))} />
+        </section>
+      )}
 
       {/* TESTE */}
       <section className="cartao space-y-4 p-5">
