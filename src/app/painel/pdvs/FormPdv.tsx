@@ -23,10 +23,10 @@ function CampoData({ nome, rotulo, ajuda, valor }: { nome: string; rotulo: strin
       <input ref={ref} className="campo" type="datetime-local" name={nome} defaultValue={valor} />
       <div className="mt-1 flex flex-wrap gap-1">
         {opcoes.map(([t, d, h]) => (
-          <button key={t} type="button" className="rounded-full border px-2 py-0.5 text-xs text-zinc-600 hover:bg-zinc-100" onClick={() => { if (ref.current) ref.current.value = atalho(d, h); }}>{t}</button>
+          <button key={t} type="button" className="rounded-full border px-2 py-0.5 text-xs text-tinta-2 hover:bg-papel" onClick={() => { if (ref.current) ref.current.value = atalho(d, h); }}>{t}</button>
         ))}
       </div>
-      <p className="mt-1 text-xs text-zinc-400">{ajuda}</p>
+      <p className="mt-1 text-xs text-apagado">{ajuda}</p>
     </div>
   );
 }
@@ -71,7 +71,7 @@ export function FormPdv({ grupos, inicial }: { grupos: { id: string; nome: strin
         <input type="checkbox" name="abrir_sozinho" defaultChecked={inicial?.abrir_sozinho ?? true} />
         Abrir sozinho no horário de abertura (desmarcado, você inicia pelo botão &quot;Iniciar agora&quot;)
       </label>
-      {estado.erro && <p className="text-sm text-red-600">{estado.erro}</p>}
+      {estado.erro && <p className="text-sm text-alerta">{estado.erro}</p>}
       <button className="botao" disabled={pendente}>{pendente ? "Salvando..." : editando ? "Salvar alterações" : "Criar PDV e escolher produtos"}</button>
     </form>
   );

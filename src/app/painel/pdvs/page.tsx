@@ -28,7 +28,7 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
 
   return (
     <div className="max-w-5xl space-y-5">
-      <h1 className="text-2xl font-semibold">PDVs</h1>
+      <h1 className="text-2xl sm:text-3xl">PDVs</h1>
       <Dica titulo="Como funciona um PDV">
         <ol>
           <li><b>Crie</b> o PDV: tipo (leilão ou venda direta), grupo e horários.</li>
@@ -46,7 +46,7 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
           {grupos?.length ? (
             <FormPdv grupos={grupos.map((g) => ({ id: g.id, nome: g.apelido ?? g.nome ?? "Grupo" }))} />
           ) : (
-            <p className="text-sm text-zinc-500">Registre um grupo em <Link href="/painel/whatsapp" className="text-emerald-700 underline">WhatsApp</Link> antes de criar o PDV.</p>
+            <p className="text-sm text-apagado">Registre um grupo em <Link href="/painel/whatsapp" className="text-folha underline">WhatsApp</Link> antes de criar o PDV.</p>
           )}
         </div>
       </details>
@@ -54,8 +54,8 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
       <div className="flex flex-wrap gap-1 border-b">
         {ABAS.map((a) => (
           <Link key={a.id} href={`/painel/pdvs?aba=${a.id}`}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === a.id ? "border-emerald-600 font-medium text-emerald-700" : "border-transparent text-zinc-500 hover:text-zinc-800"}`}>
-            {a.nome} <span className="ml-1 rounded-full bg-zinc-100 px-1.5 text-xs">{qtdAba(a.id)}</span>
+            className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === a.id ? "border-folha font-medium text-folha" : "border-transparent text-apagado hover:text-tinta"}`}>
+            {a.nome} <span className="ml-1 rounded-full bg-papel px-1.5 text-xs">{qtdAba(a.id)}</span>
           </Link>
         ))}
       </div>
@@ -68,13 +68,13 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
           const pagas = vendas.filter((v) => v.status === "pago");
           const g = p.grupos_whatsapp as unknown as { apelido: string | null; nome: string | null } | null;
           return (
-            <Link key={p.id} href={`/painel/pdvs/${p.id}`} className="cartao block p-4 hover:border-emerald-400">
+            <Link key={p.id} href={`/painel/pdvs/${p.id}`} className="cartao block p-4 hover:border-folha">
               <div className="flex flex-wrap items-center gap-2">
                 <span className={`rounded-full px-2 py-0.5 text-xs ${p.tipo === "leilao" ? "bg-violet-50 text-violet-700" : "bg-sky-50 text-sky-700"}`}>{p.tipo === "leilao" ? "Leilão" : "Venda direta"}</span>
                 <span className="font-medium">{p.nome}</span>
-                <span className="text-xs text-zinc-400">· {g?.apelido ?? g?.nome ?? "sem grupo"}</span>
+                <span className="text-xs text-apagado">· {g?.apelido ?? g?.nome ?? "sem grupo"}</span>
               </div>
-              <p className="mt-1 text-sm text-zinc-600">
+              <p className="mt-1 text-sm text-tinta-2">
                 {dataHoraBR(p.abertura)} → {dataHoraBR(p.encerramento)} · {itens.length} item(ns)
                 {aba === "preparacao" && !p.abrir_sozinho && " · início manual"}
                 {aba === "execucao" && ` · ${enviados}/${itens.length} enviados`}
@@ -83,7 +83,7 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
             </Link>
           );
         })}
-        {!pdvs?.length && <p className="py-6 text-center text-sm text-zinc-500">Nenhum PDV aqui.</p>}
+        {!pdvs?.length && <p className="py-6 text-center text-sm text-apagado">Nenhum PDV aqui.</p>}
       </div>
     </div>
   );

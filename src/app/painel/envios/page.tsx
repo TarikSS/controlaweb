@@ -26,7 +26,7 @@ export default async function EnviosPage({ searchParams }: PageProps<"/painel/en
 
   return (
     <div className="max-w-5xl space-y-5">
-      <h1 className="text-2xl font-semibold">Cofre e envios</h1>
+      <h1 className="text-2xl sm:text-3xl">Cofre e envios</h1>
       <Dica titulo="Como funcionam os envios">
         <ul>
           <li>O cliente junta os itens pagos no cofre, escolhe o endereço e paga o frete. Aí o envio aparece aqui.</li>
@@ -36,13 +36,13 @@ export default async function EnviosPage({ searchParams }: PageProps<"/painel/en
           <li>A caixa de cada envio é escolhida pelo sistema (a menor que comporta). Cadastre as suas em Produtos → Caixas de envio.</li>
         </ul>
       </Dica>
-      {sp.ok && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{String(sp.ok)}</p>}
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
+      {sp.ok && <p className="rounded-lg bg-folha-clara p-3 text-sm text-folha-escura">{String(sp.ok)}</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
 
       <div className="flex flex-wrap gap-1 border-b">
         {ABAS.map((a, i) => (
-          <Link key={a.id} href={`/painel/envios?aba=${a.id}`} className={`-mb-px border-b-2 px-3 py-2 text-sm ${a.id === aba.id ? "border-emerald-600 font-medium text-emerald-700" : "border-transparent text-zinc-500"}`}>
-            {a.nome}{i < 3 && contagens[i] > 0 && <span className="ml-1 rounded-full bg-emerald-100 px-1.5 text-xs text-emerald-800">{contagens[i]}</span>}
+          <Link key={a.id} href={`/painel/envios?aba=${a.id}`} className={`-mb-px border-b-2 px-3 py-2 text-sm ${a.id === aba.id ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>
+            {a.nome}{i < 3 && contagens[i] > 0 && <span className="ml-1 rounded-full bg-folha-clara px-1.5 text-xs text-folha-escura">{contagens[i]}</span>}
           </Link>
         ))}
       </div>
@@ -85,18 +85,18 @@ async function ListaEnvios({ lojaId, status, acoes, voltar }: { lojaId: string; 
             {acoes.length > 0 && <input type="checkbox" name="envio_id" value={e.id} defaultChecked className="mt-1" />}
             <div className="flex-1 space-y-1">
               <div className="flex flex-wrap justify-between gap-2">
-                <p className="font-medium">{end.nome || c?.nome || "Cliente"} <span className="font-normal text-zinc-400">{/^\d+$/.test(c?.telefone ?? "") ? `+${c?.telefone}` : ""}</span></p>
+                <p className="font-medium">{end.nome || c?.nome || "Cliente"} <span className="font-normal text-apagado">{/^\d+$/.test(c?.telefone ?? "") ? `+${c?.telefone}` : ""}</span></p>
                 <p>{servico} · {reais(Number(e.valor_frete))}</p>
               </div>
-              <p className="text-zinc-500">{end.endereco}, {end.numero}{end.complemento ? ` ${end.complemento}` : ""} - {end.bairro}, {end.cidade}/{end.uf} · CEP {end.cep}</p>
-              <p className="text-zinc-500">Caixa: {(e.caixas as unknown as { nome: string } | null)?.nome ?? "padrão"} · {((e.peso_g ?? 0) / 1000).toLocaleString("pt-BR")} kg · pedido {dataHoraBR(e.criado_em)}</p>
-              <ul className="list-inside list-disc text-zinc-700">{(e.cofre_item_ids as string[]).map((id) => <li key={id}>{nomes.get(id) ?? "Item"}</li>)}</ul>
+              <p className="text-apagado">{end.endereco}, {end.numero}{end.complemento ? ` ${end.complemento}` : ""} - {end.bairro}, {end.cidade}/{end.uf} · CEP {end.cep}</p>
+              <p className="text-apagado">Caixa: {(e.caixas as unknown as { nome: string } | null)?.nome ?? "padrão"} · {((e.peso_g ?? 0) / 1000).toLocaleString("pt-BR")} kg · pedido {dataHoraBR(e.criado_em)}</p>
+              <ul className="list-inside list-disc text-tinta-2">{(e.cofre_item_ids as string[]).map((id) => <li key={id}>{nomes.get(id) ?? "Item"}</li>)}</ul>
               {e.codigo_rastreio && <p>Rastreio: <span className="font-mono">{e.codigo_rastreio}</span></p>}
             </div>
           </label>
         );
       })}
-      {!envios.length && <p className="py-10 text-center text-sm text-zinc-500">Nada por aqui.</p>}
+      {!envios.length && <p className="py-10 text-center text-sm text-apagado">Nada por aqui.</p>}
     </form>
   );
 }
@@ -114,18 +114,18 @@ async function CofreClientes({ lojaId }: { lojaId: string }) {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-zinc-500">Itens pagos que os clientes ainda não pediram para enviar. Os mais antigos aparecem primeiro.</p>
+      <p className="text-sm text-apagado">Itens pagos que os clientes ainda não pediram para enviar. Os mais antigos aparecem primeiro.</p>
       {grupos.map((g) => (
         <div key={g.tel} className="cartao p-3 text-sm">
-          <p className="font-medium">{g.nome} <span className="font-normal text-zinc-400">{/^\d+$/.test(g.tel) ? `+${g.tel}` : ""} · {g.itens.length} item(ns) · {reais(g.itens.reduce((s, i) => s + Number(i.vendas.valor), 0))}</span></p>
-          <ul className="mt-1 text-zinc-600">
+          <p className="font-medium">{g.nome} <span className="font-normal text-apagado">{/^\d+$/.test(g.tel) ? `+${g.tel}` : ""} · {g.itens.length} item(ns) · {reais(g.itens.reduce((s, i) => s + Number(i.vendas.valor), 0))}</span></p>
+          <ul className="mt-1 text-tinta-2">
             {g.itens.map((i) => (
-              <li key={i.id}>{i.vendas.produtos?.nome} <span className={`text-xs ${i.status === "expirado" ? "text-red-600" : "text-zinc-400"}`}>· {i.status === "expirado" ? "prazo de guarda vencido" : `desde ${dataHoraBR(i.entrou_em)}`}</span></li>
+              <li key={i.id}>{i.vendas.produtos?.nome} <span className={`text-xs ${i.status === "expirado" ? "text-alerta" : "text-apagado"}`}>· {i.status === "expirado" ? "prazo de guarda vencido" : `desde ${dataHoraBR(i.entrou_em)}`}</span></li>
             ))}
           </ul>
         </div>
       ))}
-      {!grupos.length && <p className="py-10 text-center text-sm text-zinc-500">Nenhum item guardado.</p>}
+      {!grupos.length && <p className="py-10 text-center text-sm text-apagado">Nenhum item guardado.</p>}
     </div>
   );
 }

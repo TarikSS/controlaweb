@@ -21,8 +21,8 @@ export function TesteEnquete({ grupos, produtos }: { grupos: { id: string; nome:
       </select>
       <div className="flex items-center gap-3 sm:col-span-4">
         <button className="botao" disabled={pendente}>{pendente ? "Enviando..." : "Enviar teste"}</button>
-        {r.ok && <span className="text-sm text-emerald-700">{r.ok}</span>}
-        {r.erro && <span className="text-sm text-red-600">{r.erro}</span>}
+        {r.ok && <span className="text-sm text-folha">{r.ok}</span>}
+        {r.erro && <span className="text-sm text-alerta">{r.erro}</span>}
       </div>
     </form>
   );

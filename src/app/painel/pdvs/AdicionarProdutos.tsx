@@ -33,11 +33,11 @@ export function AdicionarProdutos({ pdvId, tipo, produtos }: { pdvId: string; ti
         {lista.map((p) => {
           const q = sel[p.id] ?? 0;
           return (
-            <label key={p.id} className={`flex cursor-pointer items-center gap-3 px-3 py-2 text-sm ${q ? "bg-emerald-50" : ""}`}>
+            <label key={p.id} className={`flex cursor-pointer items-center gap-3 px-3 py-2 text-sm ${q ? "bg-folha-clara" : ""}`}>
               <input type="checkbox" checked={q > 0} onChange={(e) => setSel((s) => ({ ...s, [p.id]: e.target.checked ? 1 : 0 }))} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {p.foto ? <img src={p.foto} alt="" className="h-10 w-10 rounded object-cover" /> : <div className="h-10 w-10 rounded bg-zinc-100" />}
-              <span className="flex-1">{p.nome}<span className="block text-xs text-zinc-400">{reais(p.valor_venda)} · {p.disponivel} disponível(is){!p.foto && " · SEM FOTO"}</span></span>
+              {p.foto ? <img src={p.foto} alt="" className="h-10 w-10 rounded object-cover" /> : <div className="h-10 w-10 rounded bg-papel" />}
+              <span className="flex-1">{p.nome}<span className="block text-xs text-apagado">{reais(p.valor_venda)} · {p.disponivel} disponível(is){!p.foto && " · SEM FOTO"}</span></span>
               {q > 0 && p.disponivel > 1 && (
                 <span className="flex items-center gap-1 text-xs" onClick={(e) => e.preventDefault()}>
                   {tipo === "leilao" ? "enquetes:" : "unidades:"}
@@ -48,9 +48,9 @@ export function AdicionarProdutos({ pdvId, tipo, produtos }: { pdvId: string; ti
             </label>
           );
         })}
-        {!lista.length && <p className="px-3 py-6 text-center text-sm text-zinc-500">Nenhum produto disponível.</p>}
+        {!lista.length && <p className="px-3 py-6 text-center text-sm text-apagado">Nenhum produto disponível.</p>}
       </div>
-      {erro && <p className="text-sm text-red-600">{erro}</p>}
+      {erro && <p className="text-sm text-alerta">{erro}</p>}
       <button className="botao" disabled={!escolhidos.length || pendente} onClick={() => iniciar(async () => {
         const r = await adicionarItens(pdvId, escolhidos.map(([produtoId, qtd]) => ({ produtoId, qtd })));
         if (r.erro) setErro(r.erro); else { setSel({}); setErro(""); }

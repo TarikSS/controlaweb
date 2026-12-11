@@ -25,8 +25,8 @@ export default async function CategoriasPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Categorias</h1>
-        <p className="text-sm text-zinc-500">Organizam o estoque e as abas do catálogo. Peso e caixa padrão ajudam no cálculo do frete.</p>
+        <h1 className="text-2xl sm:text-3xl">Categorias</h1>
+        <p className="text-sm text-apagado">Organizam o estoque e as abas do catálogo. Peso e caixa padrão ajudam no cálculo do frete.</p>
       </div>
 
       <Dica titulo="Como usar categorias">
@@ -56,7 +56,7 @@ export default async function CategoriasPage() {
             </div>
           ))
         ) : (
-          <p className="text-sm text-zinc-500">Nenhuma categoria ainda.</p>
+          <p className="text-sm text-apagado">Nenhuma categoria ainda.</p>
         )}
       </div>
     </div>

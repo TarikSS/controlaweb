@@ -7,7 +7,7 @@ export function NovaLojaForm() {
   const [estado, acao, pendente] = useActionState<EstadoAdmin, FormData>(criarLoja, {});
   return (
     <form action={acao} className="cartao space-y-3 p-5">
-      <h2 className="font-semibold">Nova loja</h2>
+      <h2 className="">Nova loja</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <div>
           <label className="rotulo">Nome da loja</label>
@@ -26,8 +26,8 @@ export function NovaLojaForm() {
           <input className="campo" name="senha" type="text" minLength={8} placeholder="mínimo 8 caracteres" />
         </div>
       </div>
-      {estado.erro && <p className="text-sm text-red-600">{estado.erro}</p>}
-      {estado.ok && <p className="text-sm text-emerald-700">{estado.ok}</p>}
+      {estado.erro && <p className="text-sm text-alerta">{estado.erro}</p>}
+      {estado.ok && <p className="text-sm text-folha">{estado.ok}</p>}
       <button className="botao" disabled={pendente}>{pendente ? "Criando..." : "Criar loja"}</button>
     </form>
   );

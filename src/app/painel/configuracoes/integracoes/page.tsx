@@ -31,7 +31,7 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
   return (
     <div className="max-w-3xl space-y-6">
       <div className="space-y-3">
-        <h1 className="text-2xl font-semibold">Integrações (APIs)</h1>
+        <h1 className="text-2xl sm:text-3xl">Integrações (APIs)</h1>
         <Dica titulo="Para que serve esta tela">
           <p>Aqui você conecta a sua loja aos serviços que fazem o trabalho pesado:</p>
           <ul>
@@ -42,9 +42,9 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
           </ul>
           <p>Cada bloco tem o passo a passo. As chaves ficam guardadas com segurança e só aparecem os 4 últimos caracteres.</p>
         </Dica>
-        {sp.salvo && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Salvo com sucesso.</p>}
-        {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
-        {!podeConfigurar && <p className="rounded-lg bg-zinc-100 p-3 text-sm text-zinc-600">Você pode ver o status, mas só o dono da loja altera as integrações.</p>}
+        {sp.salvo && <p className="rounded-lg bg-folha-clara p-3 text-sm text-folha-escura">Salvo com sucesso.</p>}
+        {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
+        {!podeConfigurar && <p className="rounded-lg bg-papel p-3 text-sm text-tinta-2">Você pode ver o status, mas só o dono da loja altera as integrações.</p>}
       </div>
 
       {/* CLAUDE */}
@@ -71,7 +71,7 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
             <label className="rotulo">Como a IA deve escrever as descrições (opcional)</label>
             <textarea className="campo min-h-28" name="ia_instrucoes" defaultValue={typeof config.ia_instrucoes === "string" ? config.ia_instrucoes : ""}
               placeholder={"Ex.: Comece com a marca em maiúsculas. Máximo 3 linhas e 2 emojis.\nInforme o estado da embalagem. Termine com \"Boa sorte! 🍀\""} />
-            <p className="mt-1 text-xs text-zinc-400">Escreva como se explicasse a um funcionário. Em branco, a IA usa um estilo direto, focado no que o colecionador quer saber.</p>
+            <p className="mt-1 text-xs text-apagado">Escreva como se explicasse a um funcionário. Em branco, a IA usa um estilo direto, focado no que o colecionador quer saber.</p>
           </div>
           {podeConfigurar && <button className="botao">Salvar Claude</button>}
         </form>
@@ -100,7 +100,7 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
             <label className="rotulo">Taxa repassada no cartão (%)</label>
             <input className="campo" name="taxa_cartao" inputMode="decimal" defaultValue={String(config.taxa_cartao_percentual ?? 5)} />
           </div>
-          <p className="text-xs text-zinc-400">A taxa aparece como linha separada quando o cliente paga no cartão. No Pix não há acréscimo.</p>
+          <p className="text-xs text-apagado">A taxa aparece como linha separada quando o cliente paga no cartão. No Pix não há acréscimo.</p>
           {podeConfigurar && <button className="botao">Salvar Mercado Pago</button>}
         </form>
       </Bloco>
@@ -139,7 +139,7 @@ export default async function IntegracoesPage({ searchParams }: PageProps<"/pain
 
       {/* WHATSAPP */}
       <Bloco id="whatsapp" titulo="WhatsApp" ok={waOk} textoPendente="Desconectado">
-        <p className="text-sm text-zinc-600">Não precisa de chave: a conexão é por QR Code, como no WhatsApp Web.</p>
+        <p className="text-sm text-tinta-2">Não precisa de chave: a conexão é por QR Code, como no WhatsApp Web.</p>
         <Link href="/painel/whatsapp" className="botao-sec">Ir para a tela de WhatsApp</Link>
       </Bloco>
     </div>
@@ -150,8 +150,8 @@ function Bloco({ id, titulo, ok, textoPendente, children }: { id: string; titulo
   return (
     <section id={id} className="cartao scroll-mt-6 space-y-4 p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">{titulo}</h2>
-        <span className={`rounded-full px-2.5 py-0.5 text-xs ${ok ? "bg-emerald-50 text-emerald-700" : "bg-zinc-100 text-zinc-500"}`}>
+        <h2 className="text-lg">{titulo}</h2>
+        <span className={`rounded-full px-2.5 py-0.5 text-xs ${ok ? "bg-folha-clara text-folha" : "bg-papel text-apagado"}`}>
           {ok ? "Configurado" : textoPendente}
         </span>
       </div>
@@ -166,7 +166,7 @@ function CampoSecreto({ nome, rotulo, atual, placeholder }: { nome: string; rotu
       <label className="rotulo">{rotulo}</label>
       <input className="campo font-mono" name={nome} type="password" autoComplete="off" placeholder={atual ? `${atual} (deixe vazio para manter)` : placeholder} />
       {atual && (
-        <label className="mt-1 flex items-center gap-1 text-xs text-zinc-500">
+        <label className="mt-1 flex items-center gap-1 text-xs text-apagado">
           <input type="checkbox" name={`${nome}__remover`} /> remover esta chave
         </label>
       )}

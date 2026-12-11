@@ -24,7 +24,7 @@ export function SolicitarEnvio({ lojaId, itens, enderecos }: { lojaId: string; i
             <input type="checkbox" checked={sel.includes(i.id)} onChange={() => alternar(i.id)} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             {i.foto && <img src={i.foto} alt="" className="h-12 w-12 rounded object-cover" />}
-            <span className="flex-1">{i.nome}<span className="block text-xs text-zinc-400">{i.obs}</span></span>
+            <span className="flex-1">{i.nome}<span className="block text-xs text-apagado">{i.obs}</span></span>
             <span>{i.valor}</span>
           </li>
         ))}
@@ -42,7 +42,7 @@ export function SolicitarEnvio({ lojaId, itens, enderecos }: { lojaId: string; i
           {cot?.opcoes && (
             <div className="space-y-2">
               {cot.opcoes.map((o) => (
-                <label key={o.id} className={`flex cursor-pointer items-center justify-between rounded-lg border p-3 text-sm ${servico === o.id ? "border-emerald-500 bg-emerald-50" : ""}`}>
+                <label key={o.id} className={`flex cursor-pointer items-center justify-between rounded-lg border p-3 text-sm ${servico === o.id ? "border-folha bg-folha-clara" : ""}`}>
                   <span><input type="radio" name={`servico-${lojaId}`} checked={servico === o.id} onChange={() => setServico(o.id)} className="mr-2" />{o.nome} · até {o.prazo} dia(s) úteis</span>
                   <b>{reais(o.preco)}</b>
                 </label>
@@ -55,7 +55,7 @@ export function SolicitarEnvio({ lojaId, itens, enderecos }: { lojaId: string; i
               </div>
             </div>
           )}
-          {erro && <p className="text-sm text-red-600">{erro}</p>}
+          {erro && <p className="text-sm text-alerta">{erro}</p>}
         </div>
       )}
     </div>

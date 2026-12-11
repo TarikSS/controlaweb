@@ -5,11 +5,11 @@ import { mesAtualBrasilia, situacaoPlano, type Plano } from "@/lib/regras/planos
 import { assinarPlano } from "./actions";
 
 const STATUS: Record<string, { texto: string; cor: string }> = {
-  sem_assinatura: { texto: "Sem assinatura", cor: "bg-zinc-100 text-zinc-600" },
-  pendente: { texto: "Aguardando pagamento", cor: "bg-amber-50 text-amber-700" },
-  ativa: { texto: "Ativa", cor: "bg-emerald-50 text-emerald-700" },
-  pausada: { texto: "Pausada", cor: "bg-red-50 text-red-600" },
-  cancelada: { texto: "Cancelada", cor: "bg-red-50 text-red-600" },
+  sem_assinatura: { texto: "Sem assinatura", cor: "bg-papel text-tinta-2" },
+  pendente: { texto: "Aguardando pagamento", cor: "bg-lance-clara text-tinta" },
+  ativa: { texto: "Ativa", cor: "bg-folha-clara text-folha" },
+  pausada: { texto: "Pausada", cor: "bg-alerta-clara text-alerta" },
+  cancelada: { texto: "Cancelada", cor: "bg-alerta-clara text-alerta" },
 };
 
 export default async function AssinaturaPage({ searchParams }: PageProps<"/painel/assinatura">) {
@@ -33,7 +33,7 @@ export default async function AssinaturaPage({ searchParams }: PageProps<"/paine
   return (
     <div className="max-w-4xl space-y-6">
       <div className="space-y-3">
-        <h1 className="text-2xl font-semibold">Minha assinatura</h1>
+        <h1 className="text-2xl sm:text-3xl">Minha assinatura</h1>
         <Dica titulo="Como funcionam os planos">
           <ul>
             <li>O plano é escolhido pelo <b>faturamento do mês</b>: a soma de todas as vendas registradas (arremates e compras no catálogo), pagas ou não.</li>
@@ -42,68 +42,68 @@ export default async function AssinaturaPage({ searchParams }: PageProps<"/paine
             <li>Use o e-mail da conta do Mercado Pago com que você vai pagar: o Mercado Pago confere esse e-mail no pagamento.</li>
           </ul>
         </Dica>
-        {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
-        {sp.retorno && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Recebemos o seu retorno do Mercado Pago. A confirmação pode levar alguns minutos para aparecer aqui.</p>}
+        {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
+        {sp.retorno && <p className="rounded-lg bg-folha-clara p-3 text-sm text-folha-escura">Recebemos o seu retorno do Mercado Pago. A confirmação pode levar alguns minutos para aparecer aqui.</p>}
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="cartao p-5">
-          <p className="text-xs text-zinc-500">Plano atual</p>
+          <p className="text-xs text-apagado">Plano atual</p>
           <p className="mt-1 text-xl font-semibold">{dados?.isenta ? "Isenta" : plano.nome}</p>
           {!dados?.isenta && <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-xs ${status.cor}`}>{status.texto}</span>}
         </div>
         <div className="cartao p-5">
-          <p className="text-xs text-zinc-500">Faturamento em {mes.rotulo}</p>
+          <p className="text-xs text-apagado">Faturamento em {mes.rotulo}</p>
           <p className="mt-1 text-xl font-semibold">{reais(faturamento)}</p>
-          <p className="text-xs text-zinc-500">{qtd} venda(s)</p>
+          <p className="text-xs text-apagado">{qtd} venda(s)</p>
         </div>
         <div className="cartao p-5">
-          <p className="text-xs text-zinc-500">Uso do limite</p>
+          <p className="text-xs text-apagado">Uso do limite</p>
           {sit.percentual === null || dados?.isenta ? (
             <p className="mt-1 text-xl font-semibold">Sem limite</p>
           ) : (
             <>
-              <p className={`mt-1 text-xl font-semibold ${sit.nivel === "excedido" ? "text-red-600" : sit.nivel === "atencao" ? "text-amber-600" : ""}`}>
+              <p className={`mt-1 text-xl font-semibold ${sit.nivel === "excedido" ? "text-alerta" : sit.nivel === "atencao" ? "text-tinta" : ""}`}>
                 {Math.round(sit.percentual)}%
               </p>
-              <div className="mt-2 h-2 rounded-full bg-zinc-100">
-                <div className={`h-2 rounded-full ${sit.nivel === "excedido" ? "bg-red-500" : sit.nivel === "atencao" ? "bg-amber-500" : "bg-emerald-500"}`} style={{ width: `${Math.min(100, sit.percentual)}%` }} />
+              <div className="mt-2 h-2 rounded-full bg-papel">
+                <div className={`h-2 rounded-full ${sit.nivel === "excedido" ? "bg-alerta" : sit.nivel === "atencao" ? "bg-lance" : "bg-folha"}`} style={{ width: `${Math.min(100, sit.percentual)}%` }} />
               </div>
-              <p className="mt-1 text-xs text-zinc-500">de {reais(plano.limite_mensal)}</p>
+              <p className="mt-1 text-xs text-apagado">de {reais(plano.limite_mensal)}</p>
             </>
           )}
         </div>
       </div>
 
       {!dados?.isenta && sit.nivel === "excedido" && (
-        <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+        <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">
           Seu faturamento passou do limite do plano {plano.nome}. O plano indicado é o <b>{sit.planoIdeal.nome}</b>.
         </p>
       )}
       {dados?.plano_pendente_id && (
-        <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
+        <p className="rounded-lg bg-lance-clara p-3 text-sm text-tinta">
           Troca para o plano {planos.find((p) => p.id === dados.plano_pendente_id)?.nome} aguardando confirmação do pagamento.
         </p>
       )}
 
       {dados?.isenta ? (
-        <p className="text-sm text-zinc-500">Esta loja é isenta de mensalidade.</p>
+        <p className="text-sm text-apagado">Esta loja é isenta de mensalidade.</p>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {planos.map((p) => {
             const atual = p.id === plano.id && dados?.assinatura_status === "ativa";
             const indicado = p.id === sit.planoIdeal.id;
             return (
-              <form key={p.id} action={assinarPlano} className={`cartao flex flex-col gap-3 p-5 ${indicado ? "border-emerald-500 ring-2 ring-emerald-100" : ""}`}>
+              <form key={p.id} action={assinarPlano} className={`cartao flex flex-col gap-3 p-5 ${indicado ? "border-folha ring-2 ring-folha/20" : ""}`}>
                 <input type="hidden" name="plano_id" value={p.id} />
                 <div>
                   <p className="font-semibold">{p.nome}</p>
-                  <p className="text-sm text-zinc-500">{p.limite_mensal === null ? "Faturamento sem limite" : `Até ${reais(p.limite_mensal)} por mês`}</p>
+                  <p className="text-sm text-apagado">{p.limite_mensal === null ? "Faturamento sem limite" : `Até ${reais(p.limite_mensal)} por mês`}</p>
                 </div>
-                <p className="text-2xl font-semibold">{reais(p.preco)}<span className="text-sm font-normal text-zinc-500">/mês</span></p>
-                {indicado && <p className="text-xs font-medium text-emerald-700">Indicado para o seu faturamento</p>}
+                <p className="text-2xl font-semibold">{reais(p.preco)}<span className="text-sm font-normal text-apagado">/mês</span></p>
+                {indicado && <p className="text-xs font-medium text-folha">Indicado para o seu faturamento</p>}
                 {atual ? (
-                  <p className="mt-auto rounded-lg bg-emerald-50 py-2 text-center text-sm text-emerald-700">Seu plano</p>
+                  <p className="mt-auto rounded-lg bg-folha-clara py-2 text-center text-sm text-folha">Seu plano</p>
                 ) : podeConfigurar ? (
                   <>
                     <input className="campo mt-auto" name="email" type="email" required placeholder="e-mail do Mercado Pago" defaultValue={dados?.assinatura_email ?? user.email ?? ""} />

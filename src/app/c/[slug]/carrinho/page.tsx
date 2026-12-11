@@ -15,10 +15,10 @@ export default async function CarrinhoPage({ params, searchParams }: PageProps<"
   return (
     <div className="mx-auto max-w-xl space-y-4 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">Carrinho · {loja.nome}</h1>
-        <Link href={`/c/${slug}`} className="text-sm text-emerald-700">← Continuar comprando</Link>
+        <h1 className="text-2xl sm:text-3xl">Carrinho · {loja.nome}</h1>
+        <Link href={`/c/${slug}`} className="text-sm text-folha">← Continuar comprando</Link>
       </div>
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
       <FinalizarCompra slug={slug} logado={!!user} taxaCartao={Number(taxa?.valor ?? 0)} />
     </div>
   );

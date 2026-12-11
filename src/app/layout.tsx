@@ -1,16 +1,22 @@
-import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "ControlaWeb",
-  description: "Estoque, PDVs e vendas por WhatsApp",
+  description: "Estoque, leilões e vendas pelo WhatsApp",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#17312c",
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${GeistSans.variable} h-full antialiased`}>
-      <body className="min-h-full bg-zinc-50 text-zinc-900">{children}</body>
+    <html lang="pt-BR" className="h-full antialiased">
+      <body className="min-h-full bg-papel text-tinta">{children}</body>
     </html>
   );
 }

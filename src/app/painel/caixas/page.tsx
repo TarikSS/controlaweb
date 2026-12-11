@@ -24,8 +24,8 @@ export default async function CaixasPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Caixas de envio</h1>
-        <p className="text-sm text-zinc-500">As caixas que você usa para despachar. No pedido de envio, o sistema escolhe a menor que comporta os itens.</p>
+        <h1 className="text-2xl sm:text-3xl">Caixas de envio</h1>
+        <p className="text-sm text-apagado">As caixas que você usa para despachar. No pedido de envio, o sistema escolhe a menor que comporta os itens.</p>
       </div>
 
       <Dica titulo="Por que cadastrar as caixas">
@@ -56,7 +56,7 @@ export default async function CaixasPage() {
             </div>
           ))
         ) : (
-          <p className="text-sm text-zinc-500">Nenhuma caixa cadastrada.</p>
+          <p className="text-sm text-apagado">Nenhuma caixa cadastrada.</p>
         )}
       </div>
     </div>

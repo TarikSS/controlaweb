@@ -24,7 +24,7 @@ export default async function CatalogoConfigPage({ searchParams }: PageProps<"/p
 
   return (
     <form action={salvarCatalogo} className="max-w-2xl space-y-5">
-      <h1 className="text-2xl font-semibold">Catálogo online</h1>
+      <h1 className="text-2xl sm:text-3xl">Catálogo online</h1>
       <Dica titulo="Para que serve o catálogo">
         <ul>
           <li>Uma vitrine com tudo o que tem saldo no estoque, separada pelas suas categorias. O cliente compra direto, sem enquete.</li>
@@ -35,8 +35,8 @@ export default async function CatalogoConfigPage({ searchParams }: PageProps<"/p
           <li>Divulgue o link no grupo, na bio do Instagram ou no status.</li>
         </ul>
       </Dica>
-      {sp.salvo && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Salvo.</p>}
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Só o dono da loja altera o catálogo.</p>}
+      {sp.salvo && <p className="rounded-lg bg-folha-clara p-3 text-sm text-folha-escura">Salvo.</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">Só o dono da loja altera o catálogo.</p>}
       <div className="cartao space-y-4 p-5">
         <label className="flex items-center gap-3">
           <input type="checkbox" name="catalogo_ativo" defaultChecked={data?.catalogo_ativo} className="h-5 w-5" disabled={!podeConfigurar} />
@@ -44,8 +44,8 @@ export default async function CatalogoConfigPage({ searchParams }: PageProps<"/p
         </label>
         <div>
           <label className="rotulo">Link do catálogo</label>
-          <p className="break-all rounded-lg bg-zinc-50 p-2 font-mono text-sm">{link}</p>
-          {data?.catalogo_ativo && <a href={link} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 underline">Abrir o catálogo</a>}
+          <p className="break-all rounded-lg bg-papel p-2 font-mono text-sm">{link}</p>
+          {data?.catalogo_ativo && <a href={link} target="_blank" rel="noreferrer" className="text-sm text-folha underline">Abrir o catálogo</a>}
         </div>
         <div>
           <label className="rotulo">Recado no topo do catálogo (opcional)</label>

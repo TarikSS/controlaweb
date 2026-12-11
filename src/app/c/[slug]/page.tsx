@@ -41,13 +41,13 @@ export default async function CatalogoPage({ params, searchParams }: PageProps<"
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
           <Link href={`/c/${slug}`} className="text-lg font-semibold">{loja.nome}</Link>
           <div className="flex items-center gap-3 text-sm">
-            <Link href="/cliente" className="text-zinc-500">Minha conta</Link>
+            <Link href="/cliente" className="text-apagado">Minha conta</Link>
             <LinkCarrinho slug={slug} />
           </div>
         </div>
       </header>
       <main className="mx-auto max-w-5xl space-y-4 p-4">
-        {loja.catalogo_texto && <p className="whitespace-pre-line text-sm text-zinc-600">{loja.catalogo_texto}</p>}
+        {loja.catalogo_texto && <p className="whitespace-pre-line text-sm text-tinta-2">{loja.catalogo_texto}</p>}
         <form className="flex gap-2">
           {cat && <input type="hidden" name="cat" value={cat} />}
           <input name="q" defaultValue={q} placeholder="Buscar produto" className="campo" />
@@ -55,9 +55,9 @@ export default async function CatalogoPage({ params, searchParams }: PageProps<"
         </form>
         {!!categorias?.length && (
           <nav className="flex gap-2 overflow-x-auto pb-1">
-            <Link href={`/c/${slug}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${!cat ? "bg-emerald-600 text-white" : "border bg-white"}`}>Tudo</Link>
+            <Link href={`/c/${slug}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${!cat ? "bg-folha text-white" : "border bg-white"}`}>Tudo</Link>
             {categorias.map((c) => (
-              <Link key={c.id} href={`/c/${slug}?cat=${c.id}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${cat === c.id ? "bg-emerald-600 text-white" : "border bg-white"}`}>{c.nome}</Link>
+              <Link key={c.id} href={`/c/${slug}?cat=${c.id}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${cat === c.id ? "bg-folha text-white" : "border bg-white"}`}>{c.nome}</Link>
             ))}
           </nav>
         )}
@@ -65,18 +65,18 @@ export default async function CatalogoPage({ params, searchParams }: PageProps<"
           {(produtos ?? []).map((p) => (
             <div key={p.id} className="cartao flex flex-col overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              {p.fotos?.[0] ? <img src={p.fotos[0]} alt={p.nome} className="aspect-square w-full object-cover" loading="lazy" /> : <div className="aspect-square bg-zinc-100" />}
+              {p.fotos?.[0] ? <img src={p.fotos[0]} alt={p.nome} className="aspect-square w-full object-cover" loading="lazy" /> : <div className="aspect-square bg-papel" />}
               <div className="flex flex-1 flex-col gap-1 p-3">
                 <p className="line-clamp-2 text-sm font-medium">{p.nome}</p>
-                {p.descricao && <p className="line-clamp-2 text-xs text-zinc-500">{p.descricao}</p>}
-                <p className="mt-auto pt-1 text-lg font-semibold">{reais(Number(p.valor_venda))}</p>
-                <p className="text-xs text-zinc-400">{p.disponivel === 1 ? "Última unidade" : `${p.disponivel} disponíveis`}</p>
+                {p.descricao && <p className="line-clamp-2 text-xs text-apagado">{p.descricao}</p>}
+                <p className="valor mt-auto pt-1 text-xl">{reais(Number(p.valor_venda))}</p>
+                <p className="text-xs text-apagado">{p.disponivel === 1 ? "Última unidade" : `${p.disponivel} disponíveis`}</p>
                 <BotaoAdicionar slug={slug} item={{ id: p.id, nome: p.nome, valor: Number(p.valor_venda), foto: p.fotos?.[0] ?? null, max: p.disponivel }} />
               </div>
             </div>
           ))}
         </div>
-        {!produtos?.length && <p className="py-16 text-center text-sm text-zinc-500">Nenhum produto disponível{q || cat ? " com esse filtro" : " no momento"}.</p>}
+        {!produtos?.length && <p className="py-16 text-center text-sm text-apagado">Nenhum produto disponível{q || cat ? " com esse filtro" : " no momento"}.</p>}
       </main>
     </div>
   );

@@ -31,7 +31,7 @@ export function CepInput({ defaultValue, nome = "cep", sufixo = "" }: { defaultV
   return (
     <div>
       <input className="campo" name={nome} inputMode="numeric" defaultValue={defaultValue} onBlur={buscar} placeholder="00000-000" />
-      {aviso && <p className="mt-1 text-xs text-zinc-500">{aviso}</p>}
+      {aviso && <p className="mt-1 text-xs text-apagado">{aviso}</p>}
     </div>
   );
 }

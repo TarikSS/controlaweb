@@ -22,11 +22,11 @@ export default async function CofrePage() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Meu cofre</h1>
+      <h1 className="text-2xl sm:text-3xl">Meu cofre</h1>
       <Dica titulo="Como funciona o cofre">
         <p>Tudo o que você paga fica guardado aqui. Junte o que quiser e peça o envio de uma vez: o frete sai mais barato. Cada loja envia separado.</p>
       </Dica>
-      {!enderecos.length && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">Cadastre um endereço em <Link href="/cliente/enderecos" className="underline">Endereços</Link> para pedir envio.</p>}
+      {!enderecos.length && <p className="rounded-lg bg-lance-clara p-3 text-sm text-tinta">Cadastre um endereço em <Link href="/cliente/enderecos" className="underline">Endereços</Link> para pedir envio.</p>}
       {porLoja.map((loja) => (
         <section key={loja.id} className="cartao space-y-3 p-4">
           <p className="font-medium">{loja.nome}</p>
@@ -40,7 +40,7 @@ export default async function CofrePage() {
           />
         </section>
       ))}
-      {!porLoja.length && <p className="py-10 text-center text-sm text-zinc-500">Seu cofre está vazio. Os itens aparecem aqui depois de pagos.</p>}
+      {!porLoja.length && <p className="py-10 text-center text-sm text-apagado">Seu cofre está vazio. Os itens aparecem aqui depois de pagos.</p>}
     </div>
   );
 }

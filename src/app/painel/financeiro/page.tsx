@@ -49,7 +49,7 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
 
   return (
     <div className="max-w-5xl space-y-5">
-      <h1 className="text-2xl font-semibold">Financeiro e cobrança</h1>
+      <h1 className="text-2xl sm:text-3xl">Financeiro e cobrança</h1>
       <Dica titulo="Como cobrar sem arriscar o número">
         <ul>
           <li>Ao encerrar um PDV, o link de pagamento já vai no grupo. Muitos clientes pagam só com isso.</li>
@@ -67,13 +67,13 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
         <Cartao titulo="Mensagens na fila" valor={String(naFila ?? 0)} sub="saindo aos poucos" />
       </div>
 
-      {sp.ok && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">{String(sp.ok)}</p>}
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
+      {sp.ok && <p className="rounded-lg bg-folha-clara p-3 text-sm text-folha-escura">{String(sp.ok)}</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-b">
         <div className="flex flex-wrap gap-1">
           {ABAS.map((a) => (
-            <Link key={a.id} href={`/painel/financeiro?aba=${a.id}`} className={`-mb-px border-b-2 px-4 py-2 text-sm ${a.id === aba.id ? "border-emerald-600 font-medium text-emerald-700" : "border-transparent text-zinc-500"}`}>{a.nome}</Link>
+            <Link key={a.id} href={`/painel/financeiro?aba=${a.id}`} className={`-mb-px border-b-2 px-4 py-2 text-sm ${a.id === aba.id ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>{a.nome}</Link>
           ))}
         </div>
         <form className="pb-2"><input type="hidden" name="aba" value={aba.id} /><input className="campo w-64 py-1.5" name="busca" placeholder="Cliente, telefone ou produto" defaultValue={busca} /></form>
@@ -91,7 +91,7 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
         {porCliente.map((c) => (
           <div key={c.id} className="cartao p-3">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
-              <p className="text-sm font-medium">{c.nome} <span className="font-normal text-zinc-400">{/^\d+$/.test(c.tel) ? `+${c.tel}` : "telefone oculto (LID)"}</span></p>
+              <p className="text-sm font-medium">{c.nome} <span className="font-normal text-apagado">{/^\d+$/.test(c.tel) ? `+${c.tel}` : "telefone oculto (LID)"}</span></p>
               <p className="text-sm">{c.itens.length} item(ns) · <b>{reais(c.itens.reduce((s, v) => s + Number(v.valor), 0))}</b></p>
             </div>
             <ul className="divide-y text-sm">
@@ -100,9 +100,9 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
                   {podeCobrar && <input type="checkbox" name="venda_id" value={v.id} defaultChecked />}
                   <span className="flex-1">
                     {v.pdv_itens?.ordem ? `#${v.pdv_itens.ordem} ` : ""}{v.produtos?.nome}
-                    <span className="block text-xs text-zinc-400">
+                    <span className="block text-xs text-apagado">
                       {v.origem === "catalogo" ? "Catálogo" : v.pdv_itens?.pdvs?.nome} ·{" "}
-                      {v.status === "pago" ? `pago ${dataHoraBR(v.pago_em)}` : v.status === "atrasado" ? <span className="text-red-600">atrasado desde {dataHoraBR(v.prazo)}</span> : v.prazo ? `prazo ${dataHoraBR(v.prazo)}` : `vendido ${dataHoraBR(v.criado_em)}`}
+                      {v.status === "pago" ? `pago ${dataHoraBR(v.pago_em)}` : v.status === "atrasado" ? <span className="text-alerta">atrasado desde {dataHoraBR(v.prazo)}</span> : v.prazo ? `prazo ${dataHoraBR(v.prazo)}` : `vendido ${dataHoraBR(v.criado_em)}`}
                     </span>
                   </span>
                   <span>{reais(Number(v.valor))}</span>
@@ -111,7 +111,7 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
             </ul>
           </div>
         ))}
-        {!porCliente.length && <p className="py-10 text-center text-sm text-zinc-500">Nada por aqui.</p>}
+        {!porCliente.length && <p className="py-10 text-center text-sm text-apagado">Nada por aqui.</p>}
       </form>
     </div>
   );
@@ -120,9 +120,9 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
 function Cartao({ titulo, valor, sub, alerta }: { titulo: string; valor: string; sub: string; alerta?: boolean }) {
   return (
     <div className="cartao p-4">
-      <p className="text-xs text-zinc-500">{titulo}</p>
-      <p className={`mt-1 text-xl font-semibold ${alerta ? "text-red-600" : ""}`}>{valor}</p>
-      <p className="text-xs text-zinc-400">{sub}</p>
+      <p className="text-xs text-apagado">{titulo}</p>
+      <p className={`valor mt-1 text-[clamp(1.1rem,4.8vw,1.5rem)] ${alerta ? "!text-alerta" : ""}`}>{valor}</p>
+      <p className="text-xs text-apagado">{sub}</p>
     </div>
   );
 }

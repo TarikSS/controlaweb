@@ -78,37 +78,37 @@ export default async function DashboardPage() {
 
   return (
     <div className="max-w-4xl space-y-6">
-      <h1 className="text-2xl font-semibold">Hoje na {loja.nome}</h1>
+      <h1 className="text-3xl">Hoje</h1>
       <Dica titulo="Como usar esta tela">
         <p>Aqui aparece só o que precisa de você: atrasados, pacotes para postar, PDVs do dia, avisos de erro. Quando a lista fica vazia, está tudo em dia. Os números do mês ficam logo abaixo.</p>
       </Dica>
 
       {faltam.length > 0 && (
         <section className="cartao space-y-2 p-5">
-          <h2 className="font-semibold">Primeiros passos ({passos.length - faltam.length}/{passos.length})</h2>
+          <h2 className="text-lg">Primeiros passos ({passos.length - faltam.length}/{passos.length})</h2>
           <ul className="space-y-1 text-sm">
             {passos.map((p) => (
-              <li key={p.texto}>{p.feito ? <span className="text-zinc-400 line-through">✓ {p.texto}</span> : <Link href={p.href} className="text-emerald-700 underline">○ {p.texto}</Link>}</li>
+              <li key={p.texto}>{p.feito ? <span className="text-apagado line-through">✓ {p.texto}</span> : <Link href={p.href} className="text-folha underline">○ {p.texto}</Link>}</li>
             ))}
           </ul>
         </section>
       )}
 
       <section className="space-y-2">
-        <h2 className="font-semibold">O que fazer</h2>
+        <h2 className="text-lg">O que fazer</h2>
         {tarefas.length ? tarefas.map((t, i) => (
-          <Link key={i} href={t.href} className={`cartao flex items-center justify-between gap-3 p-4 hover:border-emerald-400 ${t.urgente ? "border-red-200 bg-red-50/50" : ""}`}>
+          <Link key={i} href={t.href} className={`flex min-h-16 items-center justify-between gap-3 rounded-xl border bg-white p-4 transition-colors hover:border-tinta/30 ${t.urgente ? "border-alerta/30 border-l-4 border-l-alerta" : "border-linha"}`}>
             <span>
-              <span className={`block font-medium ${t.urgente ? "text-red-700" : ""}`}>{t.texto}</span>
-              {t.detalhe && <span className="block text-sm text-zinc-500">{t.detalhe}</span>}
+              <span className={`block font-medium ${t.urgente ? "text-alerta" : ""}`}>{t.texto}</span>
+              {t.detalhe && <span className="block text-sm text-apagado">{t.detalhe}</span>}
             </span>
-            <span className="text-zinc-400">→</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-apagado" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
           </Link>
-        )) : <p className="cartao p-4 text-sm text-zinc-500">Tudo em dia por aqui. ✅</p>}
+        )) : <p className="cartao p-4 text-sm text-apagado">Tudo em dia por aqui. ✅</p>}
       </section>
 
       <section className="space-y-2">
-        <h2 className="font-semibold">Este mês</h2>
+        <h2 className="text-lg">Este mês</h2>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Cartao titulo="Vendido" valor={reais(soma(vm))} sub={`${vm.length} item(ns)`} />
           <Cartao titulo="Recebido" valor={reais(soma(pagasMes))} sub={`${pagasMes.length} item(ns)`} />
@@ -127,9 +127,9 @@ export default async function DashboardPage() {
 function Cartao({ titulo, valor, sub }: { titulo: string; valor: string; sub?: string }) {
   return (
     <div className="cartao p-4">
-      <p className="text-xs text-zinc-500">{titulo}</p>
-      <p className="mt-1 text-xl font-semibold">{valor}</p>
-      {sub && <p className="text-xs text-zinc-400">{sub}</p>}
+      <p className="text-xs text-apagado">{titulo}</p>
+      <p className="valor mt-1 text-[clamp(1.1rem,4.8vw,1.5rem)]">{valor}</p>
+      {sub && <p className="text-xs text-apagado">{sub}</p>}
     </div>
   );
 }

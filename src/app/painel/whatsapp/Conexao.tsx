@@ -36,12 +36,12 @@ export function Conexao({ inicial, podeConfigurar }: { inicial: EstadoConexao["e
           {pendente ? "Gerando QR Code..." : "Conectar WhatsApp"}
         </button>
       )}
-      {c.erro && <p className="text-sm text-red-600">{c.erro}</p>}
+      {c.erro && <p className="text-sm text-alerta">{c.erro}</p>}
       {c.qr && (
         <div className="flex flex-col items-center gap-2 sm:flex-row sm:items-start sm:gap-6">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={c.qr.startsWith("data:") ? c.qr : `data:image/png;base64,${c.qr}`} alt="QR Code do WhatsApp" className="h-64 w-64 rounded-lg border bg-white p-2" />
-          <ol className="list-decimal space-y-1 pl-5 text-sm text-zinc-700">
+          <ol className="list-decimal space-y-1 pl-5 text-sm text-tinta-2">
             <li>No celular da loja, abra o WhatsApp.</li>
             <li>Toque em <b>⋮</b> (Android) ou <b>Configurações</b> (iPhone) → <b>Dispositivos conectados</b>.</li>
             <li>Toque em <b>Conectar dispositivo</b> e aponte para este QR Code.</li>

@@ -44,19 +44,19 @@ export function FotosInput({ lojaId, iniciais }: { lojaId: string; iniciais: str
           <div key={url} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={url} alt="" className="h-24 w-24 rounded-lg border object-cover" />
-            {i === 0 && <span className="absolute left-1 top-1 rounded bg-emerald-600 px-1 text-[10px] text-white">capa</span>}
+            {i === 0 && <span className="absolute left-1 top-1 rounded bg-folha px-1 text-[10px] text-white">capa</span>}
             <div className="mt-1 flex justify-center gap-2 text-xs">
-              <button type="button" onClick={() => mover(i, -1)} className="text-zinc-500 hover:text-zinc-900">◀</button>
-              <button type="button" onClick={() => setFotos((f) => f.filter((x) => x !== url))} className="text-red-600">remover</button>
-              <button type="button" onClick={() => mover(i, 1)} className="text-zinc-500 hover:text-zinc-900">▶</button>
+              <button type="button" onClick={() => mover(i, -1)} className="text-apagado hover:text-tinta">◀</button>
+              <button type="button" onClick={() => setFotos((f) => f.filter((x) => x !== url))} className="text-alerta">remover</button>
+              <button type="button" onClick={() => mover(i, 1)} className="text-apagado hover:text-tinta">▶</button>
             </div>
           </div>
         ))}
-        {enviando > 0 && <div className="flex h-24 w-24 items-center justify-center rounded-lg border border-dashed text-xs text-zinc-500">Enviando {enviando}...</div>}
+        {enviando > 0 && <div className="flex h-24 w-24 items-center justify-center rounded-lg border border-dashed text-xs text-apagado">Enviando {enviando}...</div>}
       </div>
       <input className="campo" type="file" accept="image/*" multiple onChange={(e) => { adicionar(e.target.files); e.target.value = ""; }} />
-      {erro && <p className="mt-1 text-sm text-red-600">{erro}</p>}
-      <p className="mt-1 text-xs text-zinc-400">A primeira foto é a capa, enviada no WhatsApp. Fotos grandes são reduzidas automaticamente.</p>
+      {erro && <p className="mt-1 text-sm text-alerta">{erro}</p>}
+      <p className="mt-1 text-xs text-apagado">A primeira foto é a capa, enviada no WhatsApp. Fotos grandes são reduzidas automaticamente.</p>
     </div>
   );
 }

@@ -26,7 +26,7 @@ export default async function WhatsappPage() {
   return (
     <div className="max-w-4xl space-y-6">
       <div className="space-y-3">
-        <h1 className="text-2xl font-semibold">WhatsApp</h1>
+        <h1 className="text-2xl sm:text-3xl">WhatsApp</h1>
         <Dica titulo="Como funciona e cuidados com o número">
           <ul>
             <li>Use um <b>número só da loja</b>, com WhatsApp (pode ser o Business) num celular que fique ligado e com internet.</li>
@@ -41,8 +41,8 @@ export default async function WhatsappPage() {
       {/* CONEXÃO */}
       <section className="cartao space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-lg font-semibold">Conexão</h2>
-          <span className={`rounded-full px-2.5 py-0.5 text-xs ${conectado ? "bg-emerald-50 text-emerald-700" : "bg-zinc-100 text-zinc-500"}`}>
+          <h2 className="text-lg">Conexão</h2>
+          <span className={`rounded-full px-2.5 py-0.5 text-xs ${conectado ? "bg-folha-clara text-folha" : "bg-papel text-apagado"}`}>
             {conectado ? `Conectado${l?.whatsapp_numero ? ` · +${l.whatsapp_numero}` : ""}` : "Desconectado"}
           </span>
         </div>
@@ -52,12 +52,12 @@ export default async function WhatsappPage() {
             <button className="botao-perigo">Desconectar</button>
           </form>
         )}
-        {!podeConfigurar && !conectado && <p className="text-sm text-zinc-500">Peça ao dono da loja para conectar o WhatsApp.</p>}
+        {!podeConfigurar && !conectado && <p className="text-sm text-apagado">Peça ao dono da loja para conectar o WhatsApp.</p>}
       </section>
 
       {/* GRUPOS */}
       <section className="cartao space-y-4 p-5">
-        <h2 className="text-lg font-semibold">Grupos de venda</h2>
+        <h2 className="text-lg">Grupos de venda</h2>
         <Dica titulo="Como registrar os grupos">
           <p>Registre só os grupos onde a loja vende. Há dois jeitos:</p>
           <ol>
@@ -74,14 +74,14 @@ export default async function WhatsappPage() {
                 <input className="campo" name="apelido" defaultValue={g.apelido ?? g.nome ?? ""} />
                 <button className="botao-sec px-3 text-xs">Salvar</button>
               </form>
-              <span className="text-xs text-zinc-400">{g.nome}</span>
+              <span className="text-xs text-apagado">{g.nome}</span>
               <form action={removerGrupo}>
                 <input type="hidden" name="id" value={g.id} />
-                <button className="text-xs text-red-600 hover:underline">remover</button>
+                <button className="text-xs text-alerta hover:underline">remover</button>
               </form>
             </li>
           ))}
-          {!grupos?.length && <li className="px-3 py-4 text-center text-sm text-zinc-500">Nenhum grupo registrado.</li>}
+          {!grupos?.length && <li className="px-3 py-4 text-center text-sm text-apagado">Nenhum grupo registrado.</li>}
         </ul>
         {conectado && <BuscarGrupos registrados={(grupos ?? []).map((g) => g.jid_grupo)} />}
       </section>
@@ -89,7 +89,7 @@ export default async function WhatsappPage() {
       {/* AVISO NO GRUPO */}
       {conectado && !!grupos?.length && (
         <section className="cartao space-y-4 p-5">
-          <h2 className="text-lg font-semibold">Aviso no grupo</h2>
+          <h2 className="text-lg">Aviso no grupo</h2>
           <Dica titulo="Quando usar">
             <p>Para chamar o pessoal antes de um leilão, avisar sobre o catálogo ou lembrar do prazo de pagamento. Vai para os grupos marcados, com uma pausa entre um grupo e outro.</p>
           </Dica>
@@ -100,7 +100,7 @@ export default async function WhatsappPage() {
       {/* TESTE */}
       <section className="cartao space-y-4 p-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">Teste de enquete</h2>
+          <h2 className="text-lg">Teste de enquete</h2>
           <Link href="/painel/whatsapp" className="botao-sec px-3 py-1 text-xs">Atualizar</Link>
         </div>
         <Dica titulo="Para que serve o teste">
@@ -110,17 +110,17 @@ export default async function WhatsappPage() {
         {conectado && grupos?.length ? (
           <TesteEnquete grupos={(grupos ?? []).map((g) => ({ id: g.id, nome: g.apelido ?? g.nome ?? g.jid_grupo }))} produtos={produtosComFoto} />
         ) : (
-          <p className="text-sm text-zinc-500">Conecte o WhatsApp e registre um grupo para testar.</p>
+          <p className="text-sm text-apagado">Conecte o WhatsApp e registre um grupo para testar.</p>
         )}
         {(enquetes ?? []).map((e) => (
           <div key={e.id} className="rounded-lg border p-3 text-sm">
-            <p className="font-medium">{e.titulo} <span className="text-xs font-normal text-zinc-400">· {new Date(e.enviada_em).toLocaleString("pt-BR")}</span></p>
-            <p className="text-xs text-zinc-500">Opções: {e.opcoes.join(" · ")}</p>
+            <p className="font-medium">{e.titulo} <span className="text-xs font-normal text-apagado">· {new Date(e.enviada_em).toLocaleString("pt-BR")}</span></p>
+            <p className="text-xs text-apagado">Opções: {e.opcoes.join(" · ")}</p>
             <table className="mt-2 w-full text-xs">
-              <thead className="text-left text-zinc-500"><tr><th>Quem</th><th>Identificação</th><th>Escolha</th><th>Hora</th><th>Vale?</th></tr></thead>
+              <thead className="text-left text-apagado"><tr><th>Quem</th><th>Identificação</th><th>Escolha</th><th>Hora</th><th>Vale?</th></tr></thead>
               <tbody>
                 {(e.votos ?? []).sort((a, b) => a.votado_em.localeCompare(b.votado_em)).map((v, i) => (
-                  <tr key={i} className={v.ativo ? "" : "text-zinc-400 line-through"}>
+                  <tr key={i} className={v.ativo ? "" : "text-apagado line-through"}>
                     <td>{v.nome_whatsapp ?? "—"}</td>
                     <td>{/^\d+$/.test(v.telefone) ? `+${v.telefone}` : v.lid ? `LID ${v.lid}` : v.telefone}</td>
                     <td>{v.opcao_index === null ? "retirou" : e.opcoes[v.opcao_index]}</td>
@@ -128,7 +128,7 @@ export default async function WhatsappPage() {
                     <td>{v.ativo ? "sim" : "trocou"}</td>
                   </tr>
                 ))}
-                {!e.votos?.length && <tr><td colSpan={5} className="py-2 text-zinc-400">Nenhum voto ainda.</td></tr>}
+                {!e.votos?.length && <tr><td colSpan={5} className="py-2 text-apagado">Nenhum voto ainda.</td></tr>}
               </tbody>
             </table>
           </div>
@@ -138,17 +138,17 @@ export default async function WhatsappPage() {
       {/* DIAGNÓSTICO */}
       <details className="cartao p-5">
         <summary className="cursor-pointer font-semibold">Diagnóstico (avisos recebidos do WhatsApp)</summary>
-        <p className="mt-2 text-xs text-zinc-500">Usado pelo suporte para conferir o que o WhatsApp está mandando. Guardado por 7 dias.</p>
+        <p className="mt-2 text-xs text-apagado">Usado pelo suporte para conferir o que o WhatsApp está mandando. Guardado por 7 dias.</p>
         <ul className="mt-3 space-y-2 text-xs">
           {(eventos ?? []).map((ev) => (
             <li key={ev.id}>
               <details>
                 <summary className="cursor-pointer">{new Date(ev.recebido_em).toLocaleString("pt-BR")} · {ev.evento} · {ev.resumo}</summary>
-                <pre className="mt-1 max-h-64 overflow-auto rounded bg-zinc-50 p-2">{JSON.stringify(ev.payload, null, 2)}</pre>
+                <pre className="mt-1 max-h-64 overflow-auto rounded bg-papel p-2">{JSON.stringify(ev.payload, null, 2)}</pre>
               </details>
             </li>
           ))}
-          {!eventos?.length && <li className="text-zinc-400">Nada recebido ainda.</li>}
+          {!eventos?.length && <li className="text-apagado">Nada recebido ainda.</li>}
         </ul>
       </details>
     </div>

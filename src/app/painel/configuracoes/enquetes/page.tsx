@@ -25,8 +25,8 @@ export default async function EnquetesConfigPage() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Enquetes e leilão</h1>
-        <p className="text-sm text-zinc-500">
+        <h1 className="text-2xl sm:text-3xl">Enquetes e leilão</h1>
+        <p className="text-sm text-apagado">
           Percentual de cada opção do leilão em relação ao valor de venda, por faixa de preço. Os valores são sempre
           arredondados para cima no real inteiro. A venda direta usa sempre o valor do produto e &quot;X&quot;.
         </p>
@@ -55,7 +55,7 @@ export default async function EnquetesConfigPage() {
             <button className="botao-sec">Salvar</button>
           </form>
           <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-emerald-700">{exemplo(f)}</p>
+            <p className="text-sm text-folha">{exemplo(f)}</p>
             <form action={excluirFaixa}>
               <input type="hidden" name="id" value={f.id} />
               <button className="botao-perigo">Excluir</button>

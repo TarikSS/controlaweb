@@ -38,7 +38,7 @@ export default async function CompradoresPage({ searchParams }: PageProps<"/pain
 
   return (
     <div className="max-w-5xl space-y-5">
-      <h1 className="text-2xl font-semibold">Compradores</h1>
+      <h1 className="text-2xl sm:text-3xl">Compradores</h1>
       <Dica titulo="Compradores e Ban List">
         <ul>
           <li>Todo mundo que já comprou na loja, do que mais comprou para o que menos comprou. Clique para ver o histórico.</li>
@@ -46,11 +46,11 @@ export default async function CompradoresPage({ searchParams }: PageProps<"/pain
           <li><b>Ban List</b>: os votos de quem está banido são ignorados em todos os PDVs e essa pessoa não compra no catálogo. Vale só para a sua loja.</li>
         </ul>
       </Dica>
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b">
         <div className="flex gap-1">
-          <Link href="/painel/compradores" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "lista" ? "border-emerald-600 font-medium text-emerald-700" : "border-transparent text-zinc-500"}`}>Compradores</Link>
-          <Link href="/painel/compradores?aba=ban" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "ban" ? "border-emerald-600 font-medium text-emerald-700" : "border-transparent text-zinc-500"}`}>Ban List ({banidos?.length ?? 0})</Link>
+          <Link href="/painel/compradores" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "lista" ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>Compradores</Link>
+          <Link href="/painel/compradores?aba=ban" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "ban" ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>Ban List ({banidos?.length ?? 0})</Link>
         </div>
         {aba === "lista" && <form className="pb-2"><input className="campo w-56 py-1.5" name="busca" placeholder="Nome ou telefone" defaultValue={busca} /></form>}
       </div>
@@ -58,27 +58,27 @@ export default async function CompradoresPage({ searchParams }: PageProps<"/pain
       {aba === "lista" ? (
         <div className="cartao overflow-x-auto">
           <table className="w-full text-sm">
-            <thead className="border-b text-left text-xs text-zinc-500">
+            <thead className="border-b text-left text-xs text-apagado">
               <tr><th className="p-3">Comprador</th><th className="p-3 text-right">Itens</th><th className="p-3 text-right">Total</th><th className="p-3 text-right">Em aberto</th><th className="p-3 text-right">Não pagou</th><th className="p-3">Última compra</th></tr>
             </thead>
             <tbody className="divide-y">
               {lista.map((c) => (
-                <tr key={c.id} className="hover:bg-zinc-50">
+                <tr key={c.id} className="hover:bg-papel">
                   <td className="p-3">
-                    <Link href={`/painel/compradores/${c.id}`} className="font-medium text-emerald-700">{c.nome}</Link>
-                    {banSet.has(c.tel) && <span className="ml-2 rounded bg-red-100 px-1.5 text-xs text-red-700">banido</span>}
-                    <span className="block text-xs text-zinc-400">{mostrarTel(c.tel)}</span>
+                    <Link href={`/painel/compradores/${c.id}`} className="font-medium text-folha">{c.nome}</Link>
+                    {banSet.has(c.tel) && <span className="ml-2 rounded bg-alerta-clara px-1.5 text-xs text-alerta">banido</span>}
+                    <span className="block text-xs text-apagado">{mostrarTel(c.tel)}</span>
                   </td>
                   <td className="p-3 text-right">{c.itens}</td>
                   <td className="p-3 text-right">{reais(c.total)}</td>
-                  <td className={`p-3 text-right ${c.atrasados ? "text-red-600" : ""}`}>{c.aberto ? reais(c.aberto) : "—"}{c.atrasados ? ` (${c.atrasados} atras.)` : ""}</td>
-                  <td className={`p-3 text-right ${c.naoEfetuado ? "text-red-600" : "text-zinc-400"}`}>{c.naoEfetuado || "—"}</td>
-                  <td className="p-3 text-xs text-zinc-500">{dataHoraBR(c.ultima)}</td>
+                  <td className={`p-3 text-right ${c.atrasados ? "text-alerta" : ""}`}>{c.aberto ? reais(c.aberto) : "—"}{c.atrasados ? ` (${c.atrasados} atras.)` : ""}</td>
+                  <td className={`p-3 text-right ${c.naoEfetuado ? "text-alerta" : "text-apagado"}`}>{c.naoEfetuado || "—"}</td>
+                  <td className="p-3 text-xs text-apagado">{dataHoraBR(c.ultima)}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          {!lista.length && <p className="p-8 text-center text-sm text-zinc-500">Nenhum comprador ainda.</p>}
+          {!lista.length && <p className="p-8 text-center text-sm text-apagado">Nenhum comprador ainda.</p>}
         </div>
       ) : (
         <div className="space-y-4">
@@ -91,11 +91,11 @@ export default async function CompradoresPage({ searchParams }: PageProps<"/pain
             {(banidos ?? []).map((b) => (
               <form key={b.telefone} action={desbanir} className="flex items-center justify-between gap-3 p-3 text-sm">
                 <input type="hidden" name="telefone" value={b.telefone} />
-                <span>{mostrarTel(b.telefone)} {!/^\d+$/.test(b.telefone) && <span className="font-mono text-xs text-zinc-400">{b.telefone}</span>}<span className="block text-xs text-zinc-500">{b.motivo ?? "sem motivo"} · desde {dataHoraBR(b.criado_em)}</span></span>
+                <span>{mostrarTel(b.telefone)} {!/^\d+$/.test(b.telefone) && <span className="font-mono text-xs text-apagado">{b.telefone}</span>}<span className="block text-xs text-apagado">{b.motivo ?? "sem motivo"} · desde {dataHoraBR(b.criado_em)}</span></span>
                 <button className="botao-sec px-3 py-1 text-xs">Tirar da lista</button>
               </form>
             ))}
-            {!banidos?.length && <p className="p-6 text-center text-sm text-zinc-500">Ninguém banido.</p>}
+            {!banidos?.length && <p className="p-6 text-center text-sm text-apagado">Ninguém banido.</p>}
           </div>
         </div>
       )}

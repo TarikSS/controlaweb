@@ -21,20 +21,20 @@ export function BuscarGrupos({ registrados }: { registrados: string[] }) {
       })}>
         {pendente ? "Buscando..." : grupos ? "Atualizar lista" : "Buscar meus grupos"}
       </button>
-      {erro && <p className="text-sm text-red-600">{erro}</p>}
+      {erro && <p className="text-sm text-alerta">{erro}</p>}
       {grupos && (
         <>
           <input className="campo" placeholder="Filtrar por nome..." value={busca} onChange={(e) => setBusca(e.target.value)} />
           <ul className="max-h-80 divide-y overflow-y-auto rounded-lg border">
             {filtrados.map((g) => (
               <li key={g.id} className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
-                <span>{g.subject} {g.size ? <span className="text-xs text-zinc-400">· {g.size} pessoas</span> : null}</span>
+                <span>{g.subject} {g.size ? <span className="text-xs text-apagado">· {g.size} pessoas</span> : null}</span>
                 <button className="botao-sec px-3 py-1 text-xs" onClick={() => iniciar(async () => { await registrarGrupo(g.id, g.subject); setGrupos((l) => l!.filter((x) => x.id !== g.id)); })}>
                   Registrar
                 </button>
               </li>
             ))}
-            {!filtrados.length && <li className="px-3 py-4 text-center text-sm text-zinc-500">Nenhum grupo para mostrar.</li>}
+            {!filtrados.length && <li className="px-3 py-4 text-center text-sm text-apagado">Nenhum grupo para mostrar.</li>}
           </ul>
         </>
       )}

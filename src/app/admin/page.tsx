@@ -41,10 +41,10 @@ export default async function AdminPage() {
     <div className="mx-auto max-w-5xl space-y-6 p-8">
       <header className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">
-            <span className="text-emerald-600">Controla</span>Web <span className="text-base font-normal text-zinc-400">· admin da plataforma</span>
+          <h1 className="text-2xl sm:text-3xl">
+            <span className="text-folha">Controla</span>Web <span className="text-base font-normal text-apagado">· admin da plataforma</span>
           </h1>
-          <p className="text-sm text-zinc-500">{user.email}</p>
+          <p className="text-sm text-apagado">{user.email}</p>
         </div>
         <div className="flex gap-2">
           <Link href="/painel" className="botao-sec">Meu painel de loja</Link>
@@ -70,22 +70,22 @@ export default async function AdminPage() {
       </div>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold">Lojas</h2>
+        <h2 className="text-lg">Lojas</h2>
         {lojas?.map((loja) => (
           <div key={loja.id} className="cartao space-y-3 p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="font-medium">
                   {loja.nome}{" "}
-                  <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${loja.ativa ? "bg-emerald-50 text-emerald-700" : "bg-red-50 text-red-600"}`}>
+                  <span className={`ml-2 rounded-full px-2 py-0.5 text-xs ${loja.ativa ? "bg-folha-clara text-folha" : "bg-alerta-clara text-alerta"}`}>
                     {loja.ativa ? "ativa" : "desativada"}
                   </span>
                 </p>
-                <p className="text-xs text-zinc-500">/{loja.slug} · {produtosDa(loja.id)} produtos ativos · desde {new Date(loja.criado_em).toLocaleDateString("pt-BR")}</p>
+                <p className="text-xs text-apagado">/{loja.slug} · {produtosDa(loja.id)} produtos ativos · desde {new Date(loja.criado_em).toLocaleDateString("pt-BR")}</p>
               </div>
               <div className="text-right">
                 <p className="text-lg font-semibold">{reais(fatDa(loja.id).total)}</p>
-                <p className="text-xs text-zinc-500">{fatDa(loja.id).qtd} venda(s) em {mes.rotulo}</p>
+                <p className="text-xs text-apagado">{fatDa(loja.id).qtd} venda(s) em {mes.rotulo}</p>
               </div>
               <div className="flex gap-2">
                 <form action={abrirPainel}>
@@ -102,16 +102,16 @@ export default async function AdminPage() {
 
             <PlanoDaLoja loja={loja} plano={planoDa(loja.plano_id)} planos={planos} faturamento={fatDa(loja.id).total} />
 
-            <div className="rounded-lg bg-zinc-50 p-3">
-              <p className="mb-2 text-xs font-medium uppercase text-zinc-500">Acessos</p>
+            <div className="rounded-lg bg-papel p-3">
+              <p className="mb-2 text-xs font-medium uppercase text-apagado">Acessos</p>
               <ul className="space-y-1 text-sm">
                 {membrosDa(loja.id).map((m) => (
                   <li key={m.user_id} className="flex items-center justify-between">
-                    <span>{emails.get(m.user_id)} <span className="text-xs text-zinc-400">({m.papel})</span></span>
+                    <span>{emails.get(m.user_id)} <span className="text-xs text-apagado">({m.papel})</span></span>
                     <form action={removerMembro}>
                       <input type="hidden" name="loja_id" value={loja.id} />
                       <input type="hidden" name="user_id" value={m.user_id} />
-                      <button className="text-xs text-red-600 hover:underline">remover</button>
+                      <button className="text-xs text-alerta hover:underline">remover</button>
                     </form>
                   </li>
                 ))}
@@ -139,8 +139,8 @@ export default async function AdminPage() {
 function Resumo({ titulo, valor, alerta }: { titulo: string; valor: string; alerta?: boolean }) {
   return (
     <div className="cartao p-4">
-      <p className="text-xs text-zinc-500">{titulo}</p>
-      <p className={`mt-1 text-xl font-semibold ${alerta ? "text-red-600" : ""}`}>{valor}</p>
+      <p className="text-xs text-apagado">{titulo}</p>
+      <p className={`mt-1 text-xl font-semibold ${alerta ? "text-alerta" : ""}`}>{valor}</p>
     </div>
   );
 }
@@ -154,9 +154,9 @@ function PlanoDaLoja({ loja, plano, planos, faturamento }: {
   plano: Plano; planos: Plano[]; faturamento: number;
 }) {
   const sit = situacaoPlano(faturamento, plano, planos);
-  const cor = loja.isenta ? "text-zinc-500" : sit.nivel === "excedido" ? "text-red-600" : sit.nivel === "atencao" ? "text-amber-600" : "text-emerald-700";
+  const cor = loja.isenta ? "text-apagado" : sit.nivel === "excedido" ? "text-alerta" : sit.nivel === "atencao" ? "text-tinta" : "text-folha";
   return (
-    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-zinc-200 p-3 text-sm">
+    <div className="flex flex-wrap items-center gap-3 rounded-lg border border-linha p-3 text-sm">
       <span className="font-medium">Plano:</span>
       <form action={definirPlano} className="flex gap-1">
         <input type="hidden" name="loja_id" value={loja.id} />
@@ -169,11 +169,11 @@ function PlanoDaLoja({ loja, plano, planos, faturamento }: {
         {loja.isenta ? "isenta" : sit.percentual === null ? "sem limite" : `${Math.round(sit.percentual)}% do limite`}
         {!loja.isenta && sit.nivel === "excedido" && ` · indicado: ${sit.planoIdeal.nome}`}
       </span>
-      {!loja.isenta && <span className="text-zinc-500">· {STATUS[loja.assinatura_status]}{loja.plano_pendente_id && " (troca pendente)"}</span>}
+      {!loja.isenta && <span className="text-apagado">· {STATUS[loja.assinatura_status]}{loja.plano_pendente_id && " (troca pendente)"}</span>}
       <form action={alternarIsencao} className="ml-auto">
         <input type="hidden" name="loja_id" value={loja.id} />
         <input type="hidden" name="isenta" value={String(loja.isenta)} />
-        <button className="text-xs text-zinc-500 hover:underline">{loja.isenta ? "remover isenção" : "tornar isenta"}</button>
+        <button className="text-xs text-apagado hover:underline">{loja.isenta ? "remover isenção" : "tornar isenta"}</button>
       </form>
     </div>
   );

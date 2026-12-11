@@ -78,15 +78,15 @@ export function CadastroPorFoto({ lojaId, categorias }: { lojaId: string; catego
 
   return (
     <div className="space-y-5">
-      <label className="cartao flex cursor-pointer flex-col items-center gap-2 border-2 border-dashed p-8 text-center hover:border-emerald-400">
+      <label className="cartao flex cursor-pointer flex-col items-center gap-2 border-2 border-dashed p-8 text-center hover:border-folha">
         <span className="font-medium">Escolher fotos</span>
-        <span className="text-sm text-zinc-500">Uma foto por produto. Pode escolher várias de uma vez, inclusive pela câmera do celular.</span>
+        <span className="text-sm text-apagado">Uma foto por produto. Pode escolher várias de uma vez, inclusive pela câmera do celular.</span>
         <input type="file" accept="image/*" multiple className="hidden" onChange={(e) => { adicionar(e.target.files); e.target.value = ""; }} />
       </label>
 
       {itens.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-apagado">
             {itens.length} foto(s) · {salvos} salvo(s)
             {itens.some((i) => i.etapa === "enviando" || i.etapa === "analisando") && " · a IA está trabalhando..."}
           </p>
@@ -106,10 +106,10 @@ export function CadastroPorFoto({ lojaId, categorias }: { lojaId: string; catego
             <img src={i.r?.foto ?? i.previa} alt="" className="h-40 w-40 shrink-0 rounded-lg object-cover" />
 
             {(i.etapa === "enviando" || i.etapa === "analisando") && (
-              <p className="self-center text-sm text-zinc-500">{i.etapa === "enviando" ? "Enviando foto..." : "A IA está analisando a foto..."}</p>
+              <p className="self-center text-sm text-apagado">{i.etapa === "enviando" ? "Enviando foto..." : "A IA está analisando a foto..."}</p>
             )}
 
-            {i.etapa === "erro" && <p className="self-center text-sm text-red-600">Erro: {i.erro}</p>}
+            {i.etapa === "erro" && <p className="self-center text-sm text-alerta">Erro: {i.erro}</p>}
 
             {i.r && i.etapa !== "erro" && (
               <div className="grid flex-1 gap-3 sm:grid-cols-6">
@@ -129,7 +129,7 @@ export function CadastroPorFoto({ lojaId, categorias }: { lojaId: string; catego
                   <textarea className="campo min-h-20" value={i.r.descricao} onChange={(e) => atualizarR(i.chave, { descricao: e.target.value })} disabled={i.etapa === "salvo"} />
                 </div>
                 {i.r.atributos.length > 0 && (
-                  <p className="text-xs text-zinc-500 sm:col-span-6">
+                  <p className="text-xs text-apagado sm:col-span-6">
                     {i.r.atributos.map((a) => `${a.chave}: ${a.valor}`).join(" · ")}
                   </p>
                 )}
@@ -146,16 +146,16 @@ export function CadastroPorFoto({ lojaId, categorias }: { lojaId: string; catego
                   <input className="campo" inputMode="numeric" placeholder="padrão da categoria" value={i.peso} onChange={(e) => atualizar(i.chave, { peso: e.target.value })} disabled={i.etapa === "salvo"} />
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-6">
-                  <p className={`text-xs ${i.r.confianca === "alta" ? "text-emerald-700" : i.r.confianca === "media" ? "text-amber-700" : "text-red-600"}`}>
+                  <p className={`text-xs ${i.r.confianca === "alta" ? "text-folha" : i.r.confianca === "media" ? "text-tinta" : "text-alerta"}`}>
                     Confiança da IA: {i.r.confianca}{i.r.observacao && ` · ${i.r.observacao}`}
                   </p>
                   <div className="flex items-center gap-2">
-                    {i.erro && <span className="text-sm text-red-600">{i.erro}</span>}
+                    {i.erro && <span className="text-sm text-alerta">{i.erro}</span>}
                     {i.etapa === "salvo" ? (
-                      <span className="text-sm font-medium text-emerald-700">Salvo no estoque</span>
+                      <span className="text-sm font-medium text-folha">Salvo no estoque</span>
                     ) : (
                       <>
-                        <button className="text-sm text-zinc-500 hover:text-red-600" onClick={() => setItens((l) => l.filter((x) => x.chave !== i.chave))}>Descartar</button>
+                        <button className="text-sm text-apagado hover:text-alerta" onClick={() => setItens((l) => l.filter((x) => x.chave !== i.chave))}>Descartar</button>
                         <button className="botao" onClick={() => salvar(i)} disabled={i.etapa === "salvando"}>{i.etapa === "salvando" ? "Salvando..." : "Salvar"}</button>
                       </>
                     )}

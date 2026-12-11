@@ -49,7 +49,7 @@ export function BotaoAdicionar({ slug, item }: { slug: string; item: ItemCarrinh
 export function LinkCarrinho({ slug }: { slug: string }) {
   const n = useCarrinho(slug).reduce((s, i) => s + (i.qtd ?? 1), 0);
   return (
-    <Link href={`/c/${slug}/carrinho`} className="rounded-full bg-emerald-600 px-3 py-1.5 font-medium text-white">
+    <Link href={`/c/${slug}/carrinho`} className="rounded-full bg-folha px-3 py-1.5 font-medium text-white">
       🛒 {n}
     </Link>
   );

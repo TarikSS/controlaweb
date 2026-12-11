@@ -10,9 +10,9 @@ export default async function EnderecosPage({ searchParams }: PageProps<"/client
 
   return (
     <form action={salvarEnderecos} className="space-y-4">
-      <h1 className="text-xl font-semibold">Meus endereços</h1>
-      <p className="text-sm text-zinc-500">Até 3 endereços de entrega. Digite o CEP que o resto se completa.</p>
-      {sp.salvo && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-800">Endereços salvos.</p>}
+      <h1 className="text-2xl sm:text-3xl">Meus endereços</h1>
+      <p className="text-sm text-apagado">Até 3 endereços de entrega. Digite o CEP que o resto se completa.</p>
+      {sp.salvo && <p className="rounded-lg bg-folha-clara p-3 text-sm text-folha-escura">Endereços salvos.</p>}
       {[0, 1, 2].map((i) => {
         const e = lista[i];
         const campo = (k: keyof Endereco, rotulo: string, col = "") => (

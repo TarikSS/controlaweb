@@ -14,8 +14,8 @@ export default async function EditarProdutoPage({ params }: PageProps<"/painel/e
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">
-        Editar produto <span className="text-base font-normal text-zinc-400">#{produto.codigo}</span>
+      <h1 className="text-2xl sm:text-3xl">
+        Editar produto <span className="text-base font-normal text-apagado">#{produto.codigo}</span>
       </h1>
       <Dica titulo="Dicas do cadastro">
         <ul>

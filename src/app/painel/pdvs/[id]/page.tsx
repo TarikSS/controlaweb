@@ -52,11 +52,11 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
 
   return (
     <div className="max-w-5xl space-y-5">
-      <Link href={`/painel/pdvs?aba=${pdv.status}`} className="text-sm text-zinc-500 hover:text-zinc-800">← PDVs</Link>
+      <Link href={`/painel/pdvs?aba=${pdv.status}`} className="text-sm text-apagado hover:text-tinta">← PDVs</Link>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold">{pdv.nome}</h1>
-          <p className="text-sm text-zinc-500">
+          <h1 className="text-2xl sm:text-3xl">{pdv.nome}</h1>
+          <p className="text-sm text-apagado">
             {pdv.tipo === "leilao" ? "Leilão" : "Venda direta"} · {g?.apelido ?? g?.nome} · {dataHoraBR(pdv.abertura)} → {dataHoraBR(pdv.encerramento)}
             {pdv.prazo_pagamento && ` · pagar até ${dataHoraBR(pdv.prazo_pagamento)}`}
           </p>
@@ -70,7 +70,7 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
           {pdv.status !== "preparacao" && <Link href={`/resultados/${id}`} target="_blank" className="botao-sec">Página de resultados</Link>}
         </div>
       </div>
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
 
       {prep && (
         <Dica titulo="Antes de iniciar">
@@ -84,9 +84,9 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
       )}
       {exec && (
         <div className="cartao p-4 text-sm">
-          <p><b>{enviados}</b> de <b>{lista.length}</b> itens já foram para o grupo{comErro > 0 && <span className="text-red-600"> · {comErro} com erro</span>}.</p>
-          <div className="mt-2 h-2 rounded-full bg-zinc-100"><div className="h-2 rounded-full bg-emerald-500" style={{ width: `${lista.length ? (enviados / lista.length) * 100 : 0}%` }} /></div>
-          <p className="mt-2 text-xs text-zinc-500">O envio continua sozinho a cada minuto. A coluna &quot;Lance atual&quot; mostra quem está ganhando agora. Atualize a página para ver os novos votos.</p>
+          <p><b>{enviados}</b> de <b>{lista.length}</b> itens já foram para o grupo{comErro > 0 && <span className="text-alerta"> · {comErro} com erro</span>}.</p>
+          <div className="mt-2 h-2 rounded-full bg-papel"><div className="h-2 rounded-full bg-folha" style={{ width: `${lista.length ? (enviados / lista.length) * 100 : 0}%` }} /></div>
+          <p className="mt-2 text-xs text-apagado">O envio continua sozinho a cada minuto. A coluna &quot;Lance atual&quot; mostra quem está ganhando agora. Atualize a página para ver os novos votos.</p>
         </div>
       )}
       {(pdv.status === "pagamento_envio" || pdv.status === "finalizado") && (
@@ -104,7 +104,7 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
 
       {prep && (
         <section className="cartao space-y-3 p-5">
-          <h2 className="font-semibold">Adicionar produtos do estoque</h2>
+          <h2 className="">Adicionar produtos do estoque</h2>
           <AdicionarProdutos pdvId={id} tipo={pdv.tipo} produtos={(estoque ?? []).map((p) => ({
             id: p.id, nome: p.nome, foto: p.fotos?.[0] ?? null, valor_venda: Number(p.valor_venda), disponivel: p.disponivel,
             categoria: (p.categorias as unknown as { nome: string } | null)?.nome ?? null,
@@ -114,7 +114,7 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
 
       <section className="cartao overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-zinc-50 text-left text-xs uppercase text-zinc-500">
+          <thead className="bg-papel text-left text-xs uppercase text-apagado">
             <tr>
               <th className="px-3 py-2">#</th><th className="px-3 py-2">Produto</th><th className="px-3 py-2">Opções</th>
               <th className="px-3 py-2">Situação</th><th className="px-3 py-2">{exec ? "Lance atual" : prep ? "" : "Vencedor(es)"}</th>
@@ -129,36 +129,36 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
               const vs = vendasDo(i.id);
               return (
                 <tr key={i.id} className="align-top">
-                  <td className="px-3 py-2 text-zinc-400">{i.ordem}</td>
+                  <td className="px-3 py-2 text-apagado">{i.ordem}</td>
                   <td className="px-3 py-2">
                     <div className="flex items-center gap-2">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       {prod?.fotos?.[0] && <img src={prod.fotos[0]} alt="" className="h-10 w-10 rounded object-cover" />}
-                      <span>{prod?.nome}{i.qtd_ofertada > 1 && <span className="text-xs text-zinc-500"> · {i.qtd_ofertada} un.</span>}</span>
+                      <span>{prod?.nome}{i.qtd_ofertada > 1 && <span className="text-xs text-apagado"> · {i.qtd_ofertada} un.</span>}</span>
                     </div>
                   </td>
-                  <td className="px-3 py-2 text-xs text-zinc-500">{opcoes.join(" · ")}</td>
+                  <td className="px-3 py-2 text-xs text-apagado">{opcoes.join(" · ")}</td>
                   <td className="px-3 py-2 text-xs">
-                    <span className={i.status === "erro" ? "text-red-600" : i.status === "vendido" ? "text-emerald-700" : ""}>{STATUS_ITEM[i.status]}</span>
-                    {i.erro && <span className="block text-red-500">{i.erro}</span>}
+                    <span className={i.status === "erro" ? "text-alerta" : i.status === "vendido" ? "text-folha" : ""}>{STATUS_ITEM[i.status]}</span>
+                    {i.erro && <span className="block text-alerta">{i.erro}</span>}
                   </td>
                   <td className="px-3 py-2 text-xs">
                     {prep && (
                       <form action={removerItem}>
                         <input type="hidden" name="pdv_id" value={id} /><input type="hidden" name="item_id" value={i.id} />
-                        <button className="text-red-600 hover:underline">remover</button>
+                        <button className="text-alerta hover:underline">remover</button>
                       </form>
                     )}
-                    {exec && (lid.length ? lid.map((v) => <div key={v.telefone}>{reais(v.valor)} · {v.nome ?? v.telefone}</div>) : <span className="text-zinc-400">sem lances</span>)}
+                    {exec && (lid.length ? lid.map((v) => <div key={v.telefone}>{reais(v.valor)} · {v.nome ?? v.telefone}</div>) : <span className="text-apagado">sem lances</span>)}
                     {!prep && !exec && (vs.length ? vs.map((v, k) => {
                       const c = v.compradores as unknown as { nome: string | null; telefone: string } | null;
                       return <div key={k}>{reais(Number(v.valor))} · {c?.nome ?? c?.telefone}</div>;
-                    }) : <span className="text-zinc-400">—</span>)}
+                    }) : <span className="text-apagado">—</span>)}
                   </td>
                 </tr>
               );
             })}
-            {!lista.length && <tr><td colSpan={5} className="px-3 py-8 text-center text-zinc-500">Nenhum produto neste PDV ainda.</td></tr>}
+            {!lista.length && <tr><td colSpan={5} className="px-3 py-8 text-center text-apagado">Nenhum produto neste PDV ainda.</td></tr>}
           </tbody>
         </table>
       </section>
@@ -166,7 +166,7 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
       {!!log?.length && (
         <details className="cartao p-5 text-sm">
           <summary className="cursor-pointer font-semibold">Registro de eventos</summary>
-          <ul className="mt-3 space-y-1 text-xs text-zinc-600">
+          <ul className="mt-3 space-y-1 text-xs text-tinta-2">
             {log.map((l, k) => <li key={k}>{dataHoraBR(l.criado_em)} · {l.tipo} · {JSON.stringify(l.detalhes)}</li>)}
           </ul>
         </details>

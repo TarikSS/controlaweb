@@ -53,7 +53,7 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">Estoque</h1>
+        <h1 className="text-2xl sm:text-3xl">Estoque</h1>
         <div className="flex gap-2">
           <a className="botao-sec" href={`/painel/estoque/exportar?${new URLSearchParams({ categoria, busca, mostrar })}`}>Exportar CSV</a>
           <Link className="botao-sec" href="/painel/estoque/novo">+ Novo produto</Link>
@@ -84,7 +84,7 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
           <input className="campo w-72" name="busca" placeholder="Buscar por nome..." defaultValue={busca} />
           <button className="botao-sec">Buscar</button>
         </form>
-        <div className="flex gap-1 rounded-lg bg-zinc-100 p-1 text-sm">
+        <div className="flex gap-1 rounded-lg bg-papel p-1 text-sm">
           <Aba ativo={mostrar === "disponiveis"} href={link({ mostrar: "disponiveis" })} pequeno>Disponíveis</Aba>
           <Aba ativo={mostrar === "sem-saldo"} href={link({ mostrar: "sem-saldo" })} pequeno>Sem saldo</Aba>
           <Aba ativo={mostrar === "inativos"} href={link({ mostrar: "inativos" })} pequeno>Inativos</Aba>
@@ -97,11 +97,11 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
         <Resumo titulo="Valor disponível" valor={reais(valorTotal)} />
       </div>
 
-      {error && <p className="text-sm text-red-600">Erro ao carregar: {error.message}</p>}
+      {error && <p className="text-sm text-alerta">Erro ao carregar: {error.message}</p>}
 
       <div className="cartao overflow-x-auto">
         <table className="w-full text-sm">
-          <thead className="bg-zinc-50 text-left text-xs uppercase text-zinc-500">
+          <thead className="bg-papel text-left text-xs uppercase text-apagado">
             <tr>
               <th className="px-4 py-3">Foto</th>
               <th className="px-4 py-3">Produto</th>
@@ -112,30 +112,30 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
               <th className="px-4 py-3">Vinculado em</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-100">
+          <tbody className="divide-y divide-linha">
             {produtos.map((p) => (
-              <tr key={p.id} className="hover:bg-zinc-50">
+              <tr key={p.id} className="hover:bg-papel">
                 <td className="px-4 py-2">
                   {p.fotos?.[0] ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={p.fotos[0]} alt="" className="h-14 w-14 rounded-md object-cover" />
                   ) : (
-                    <div className="h-14 w-14 rounded-md bg-zinc-100" />
+                    <div className="h-14 w-14 rounded-md bg-papel" />
                   )}
                 </td>
                 <td className="px-4 py-2">
-                  <Link href={`/painel/estoque/${p.id}`} className="font-medium hover:text-emerald-700">{p.nome}</Link>
-                  <p className="text-xs text-zinc-400">#{p.codigo}</p>
+                  <Link href={`/painel/estoque/${p.id}`} className="font-medium hover:text-folha">{p.nome}</Link>
+                  <p className="text-xs text-apagado">#{p.codigo}</p>
                 </td>
                 <td className="px-4 py-2 text-right">{reais(p.valor)}</td>
                 <td className="px-4 py-2 text-right">{reais(p.valor_venda)}</td>
                 <td className="px-4 py-2 text-right">{p.quantidade}</td>
                 <td className="px-4 py-2 text-right font-medium">{p.disponivel}</td>
-                <td className="px-4 py-2 text-zinc-500">{p.vinculado_em ?? "—"}</td>
+                <td className="px-4 py-2 text-apagado">{p.vinculado_em ?? "—"}</td>
               </tr>
             ))}
             {!produtos.length && (
-              <tr><td colSpan={7} className="px-4 py-10 text-center text-zinc-500">Nenhum produto encontrado.</td></tr>
+              <tr><td colSpan={7} className="px-4 py-10 text-center text-apagado">Nenhum produto encontrado.</td></tr>
             )}
           </tbody>
         </table>
@@ -147,15 +147,15 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
 function Aba({ ativo, href, children, pequeno }: { ativo: boolean; href: string; children: React.ReactNode; pequeno?: boolean }) {
   const base = pequeno ? "rounded-md px-3 py-1" : "rounded-full border px-4 py-1.5 text-sm";
   const cor = ativo
-    ? pequeno ? "bg-white shadow-sm font-medium" : "border-emerald-600 bg-emerald-600 text-white"
-    : pequeno ? "text-zinc-600" : "border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-100";
+    ? pequeno ? "bg-white shadow-sm font-medium" : "border-folha bg-folha text-white"
+    : pequeno ? "text-tinta-2" : "border-linha bg-white text-tinta-2 hover:bg-papel";
   return <Link href={href} className={`${base} ${cor}`}>{children}</Link>;
 }
 
 function Resumo({ titulo, valor }: { titulo: string; valor: string }) {
   return (
     <div className="cartao p-4">
-      <p className="text-xs text-zinc-500">{titulo}</p>
+      <p className="text-xs text-apagado">{titulo}</p>
       <p className="mt-1 text-xl font-semibold">{valor}</p>
     </div>
   );

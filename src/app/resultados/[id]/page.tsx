@@ -29,9 +29,9 @@ export default async function ResultadosPage({ params }: PageProps<"/resultados/
   return (
     <main className="mx-auto max-w-2xl space-y-5 p-6">
       <div>
-        <p className="text-sm text-zinc-500">{loja}</p>
-        <h1 className="text-2xl font-semibold">{pdv.nome}</h1>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-apagado">{loja}</p>
+        <h1 className="text-2xl sm:text-3xl">{pdv.nome}</h1>
+        <p className="text-sm text-apagado">
           {pdv.status === "execucao" ? "Em andamento: os vencedores aparecem quando encerrar." : `Encerrado ${dataHoraBR(pdv.encerrado_em)}`}
           {pdv.prazo_pagamento && pdv.status !== "execucao" && ` · pagamento até ${dataHoraBR(pdv.prazo_pagamento)}`}
         </p>
@@ -49,7 +49,7 @@ export default async function ResultadosPage({ params }: PageProps<"/resultados/
               {p?.fotos?.[0] && <img src={p.fotos[0]} alt="" className="h-16 w-16 rounded-lg object-cover" />}
               <div className="flex-1 text-sm">
                 <p className="font-medium">#{i.ordem} {p?.nome}</p>
-                {vs.map((v, k) => <p key={k} className="text-zinc-600">{quem(v.compradores)} · <b>{reais(Number(v.valor))}</b></p>)}
+                {vs.map((v, k) => <p key={k} className="text-tinta-2">{quem(v.compradores)} · <b>{reais(Number(v.valor))}</b></p>)}
               </div>
             </li>
           );

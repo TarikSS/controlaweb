@@ -27,12 +27,12 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
 
   return (
     <div className="space-y-4">
-      <h1 className="text-xl font-semibold">Meus pedidos</h1>
+      <h1 className="text-2xl sm:text-3xl">Meus pedidos</h1>
       <div className="flex gap-2">
-        <a href="/cliente" className={`rounded-full px-4 py-1.5 text-sm ${!historico ? "bg-emerald-600 text-white" : "border bg-white"}`}>Para pagar</a>
-        <a href="/cliente?aba=historico" className={`rounded-full px-4 py-1.5 text-sm ${historico ? "bg-emerald-600 text-white" : "border bg-white"}`}>Histórico</a>
+        <a href="/cliente" className={`rounded-full px-4 py-1.5 text-sm ${!historico ? "bg-folha text-white" : "border bg-white"}`}>Para pagar</a>
+        <a href="/cliente?aba=historico" className={`rounded-full px-4 py-1.5 text-sm ${historico ? "bg-folha text-white" : "border bg-white"}`}>Histórico</a>
       </div>
-      {sp.erro && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{String(sp.erro)}</p>}
+      {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
       {!historico && (
         <Dica titulo="Como pagar">
           <ul>
@@ -55,7 +55,7 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
                 {v.produtos?.fotos?.[0] && <img src={v.produtos.fotos[0]} alt="" className="h-12 w-12 rounded object-cover" />}
                 <span className="flex-1">
                   {v.produtos?.nome}
-                  <span className={`block text-xs ${v.status === "reservado" ? `Compra no catálogo: reservado até ${dataHoraBR(v.prazo)}` : v.status === "atrasado" ? "text-red-600" : "text-zinc-400"}`}>
+                  <span className={`block text-xs ${v.status === "reservado" ? `Compra no catálogo: reservado até ${dataHoraBR(v.prazo)}` : v.status === "atrasado" ? "text-alerta" : "text-apagado"}`}>
                     {v.status === "reservado" ? `Compra no catálogo: reservado até ${dataHoraBR(v.prazo)}` : v.status === "atrasado" ? `Atrasado (prazo era ${dataHoraBR(v.prazo)})` : v.status === "pendente" ? (v.prazo ? `Pagar até ${dataHoraBR(v.prazo)}` : "Aguardando pagamento") : v.status === "pago" ? "Pago" : "Cancelado"}
                   </span>
                 </span>
@@ -65,7 +65,7 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
           </ul>
           {!historico && (
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3">
-              <p className="text-sm">Total: <b>{reais(loja.itens.reduce((s, v) => s + Number(v.valor), 0))}</b> <span className="text-xs text-zinc-400">(itens marcados)</span></p>
+              <p className="text-sm">Total: <b>{reais(loja.itens.reduce((s, v) => s + Number(v.valor), 0))}</b> <span className="text-xs text-apagado">(itens marcados)</span></p>
               <div className="flex gap-2">
                 <button name="metodo" value="pix" className="botao">Pagar com Pix</button>
                 <button name="metodo" value="cartao" className="botao-sec">Cartão</button>
@@ -74,7 +74,7 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
           )}
         </form>
       ))}
-      {!porLoja.length && <p className="py-10 text-center text-sm text-zinc-500">{historico ? "Nenhuma compra ainda." : "Nenhum pagamento pendente. Tudo em dia!"}</p>}
+      {!porLoja.length && <p className="py-10 text-center text-sm text-apagado">{historico ? "Nenhuma compra ainda." : "Nenhum pagamento pendente. Tudo em dia!"}</p>}
     </div>
   );
 }

@@ -12,8 +12,8 @@ export default function EntrarCliente({ searchParams }: { searchParams: Promise<
     <main className="flex min-h-screen items-center justify-center p-6">
       <form action={acao} className="cartao w-full max-w-sm space-y-4 p-8">
         <div>
-          <h1 className="text-2xl font-semibold"><span className="text-emerald-600">Controla</span>Web</h1>
-          <p className="text-sm text-zinc-500">Área do cliente: pedidos, pagamentos, cofre e envios</p>
+          <h1 className="text-2xl sm:text-3xl"><span className="text-folha">Controla</span>Web</h1>
+          <p className="text-sm text-apagado">Área do cliente: pedidos, pagamentos, cofre e envios</p>
         </div>
 
         <input type="hidden" name="voltar" value={String(sp.voltar ?? "")} />
@@ -25,22 +25,22 @@ export default function EntrarCliente({ searchParams }: { searchParams: Promise<
           </div>
         ) : (
           <div>
-            <p className="mb-2 text-sm text-zinc-600">Número: +{e.telefone}</p>
+            <p className="mb-2 text-sm text-tinta-2">Número: +{e.telefone}</p>
             <label className="rotulo" htmlFor="codigo">Código recebido no WhatsApp</label>
             <input className="campo text-center text-2xl tracking-[0.5em]" id="codigo" name="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required autoFocus />
           </div>
         )}
 
-        {e.aviso && !e.erro && <p className="text-sm text-emerald-700">{e.aviso}</p>}
-        {e.erro && <p className="text-sm text-red-600">{e.erro}</p>}
+        {e.aviso && !e.erro && <p className="text-sm text-folha">{e.aviso}</p>}
+        {e.erro && <p className="text-sm text-alerta">{e.erro}</p>}
 
         <button className="botao w-full" disabled={pendente}>
           {pendente ? "Aguarde..." : e.etapa === "telefone" ? "Receber código no WhatsApp" : "Entrar"}
         </button>
         {e.etapa === "codigo" && (
-          <button name="acao" value="reenviar" formNoValidate className="w-full text-sm text-zinc-500 hover:text-zinc-800" disabled={pendente}>Não chegou? Enviar de novo</button>
+          <button name="acao" value="reenviar" formNoValidate className="w-full text-sm text-apagado hover:text-tinta" disabled={pendente}>Não chegou? Enviar de novo</button>
         )}
-        <Link href="/" className="block text-center text-xs text-zinc-400">Voltar</Link>
+        <Link href="/" className="block text-center text-xs text-apagado">Voltar</Link>
       </form>
     </main>
   );

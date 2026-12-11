@@ -10,10 +10,10 @@ export default async function CadastroIAPage() {
   return (
     <div className="max-w-4xl space-y-5">
       <div>
-        <h1 className="text-2xl font-semibold">Cadastro por foto</h1>
-        <p className="text-sm text-zinc-500">
+        <h1 className="text-2xl sm:text-3xl">Cadastro por foto</h1>
+        <p className="text-sm text-apagado">
           Tire ou escolha as fotos: a IA sugere nome, descrição e categoria. Você confere, informa o valor e salva.
-          Ajuste o estilo das descrições em <Link href="/painel/configuracoes/integracoes#claude" className="text-emerald-700 underline">Integrações</Link>.
+          Ajuste o estilo das descrições em <Link href="/painel/configuracoes/integracoes#claude" className="text-folha underline">Integrações</Link>.
         </p>
       </div>
       <Dica titulo="Dicas para a IA acertar mais">

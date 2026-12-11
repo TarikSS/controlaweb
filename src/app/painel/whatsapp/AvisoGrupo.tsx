@@ -14,10 +14,10 @@ export function AvisoGrupo({ grupos }: { grupos: { id: string; nome: string }[] 
       </div>
       <textarea name="texto" className="campo h-28" placeholder="Ex.: Hoje às 20h tem leilão de Hot Wheels! Separei 40 peças 🔥" required />
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" name="todos" /> Marcar todos do grupo (@todos)</label>
-      <p className="text-xs text-zinc-500">Use a marcação com moderação: em excesso, as pessoas silenciam o grupo ou saem.</p>
+      <p className="text-xs text-apagado">Use a marcação com moderação: em excesso, as pessoas silenciam o grupo ou saem.</p>
       <button className="botao" disabled={pendente}>{pendente ? "Enviando..." : "Enviar aviso"}</button>
-      {r.ok && <p className="text-sm text-emerald-700">{r.ok}</p>}
-      {r.erro && <p className="text-sm text-red-600">{r.erro}</p>}
+      {r.ok && <p className="text-sm text-folha">{r.ok}</p>}
+      {r.erro && <p className="text-sm text-alerta">{r.erro}</p>}
     </form>
   );
 }

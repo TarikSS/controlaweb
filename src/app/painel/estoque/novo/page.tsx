@@ -7,7 +7,7 @@ export default async function NovoProdutoPage() {
   const { data: categorias } = await supabase.from("categorias").select("id, nome").eq("loja_id", loja.id).order("ordem").order("nome");
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Novo produto</h1>
+      <h1 className="text-2xl sm:text-3xl">Novo produto</h1>
       <Dica titulo="Dicas do cadastro">
         <ul>
           <li>A <b>descrição</b> vai como legenda da foto no WhatsApp. A primeira foto é a capa.</li>

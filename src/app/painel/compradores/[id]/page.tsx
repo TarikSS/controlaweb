@@ -23,13 +23,13 @@ export default async function CompradorPage({ params }: PageProps<"/painel/compr
 
   return (
     <div className="max-w-3xl space-y-5">
-      <Link href="/painel/compradores" className="text-sm text-zinc-500">← Compradores</Link>
+      <Link href="/painel/compradores" className="text-sm text-apagado">← Compradores</Link>
       <div className="cartao space-y-2 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h1 className="text-xl font-semibold">{comprador.nome ?? "Sem nome"}</h1>
-            <p className="text-sm text-zinc-500">
-              {temTel ? <a className="text-emerald-700 underline" href={`https://wa.me/${comprador.telefone}`} target="_blank" rel="noreferrer">+{comprador.telefone}</a> : "Telefone oculto pelo WhatsApp (só aparece quando ele entrar na área do cliente)"}
+            <h1 className="text-2xl sm:text-3xl">{comprador.nome ?? "Sem nome"}</h1>
+            <p className="text-sm text-apagado">
+              {temTel ? <a className="text-folha underline" href={`https://wa.me/${comprador.telefone}`} target="_blank" rel="noreferrer">+{comprador.telefone}</a> : "Telefone oculto pelo WhatsApp (só aparece quando ele entrar na área do cliente)"}
               {comprador.email && ` · ${comprador.email}`}
             </p>
           </div>
@@ -39,23 +39,23 @@ export default async function CompradorPage({ params }: PageProps<"/painel/compr
             <form action={banir}><input type="hidden" name="telefone" value={comprador.telefone} /><input type="hidden" name="voltar" value={voltar} /><button className="botao-perigo">Banir</button></form>
           )}
         </div>
-        {ban && <p className="rounded bg-red-50 p-2 text-sm text-red-700">Banido nesta loja{ban.motivo ? `: ${ban.motivo}` : ""}.</p>}
+        {ban && <p className="rounded bg-alerta-clara p-2 text-sm text-alerta">Banido nesta loja{ban.motivo ? `: ${ban.motivo}` : ""}.</p>}
         <div className="grid grid-cols-3 gap-3 pt-2 text-sm">
-          <div><p className="text-xs text-zinc-500">Comprou</p><p className="font-semibold">{reais(validas.reduce((s, v) => s + Number(v.valor), 0))}</p></div>
-          <div><p className="text-xs text-zinc-500">Itens</p><p className="font-semibold">{validas.length}</p></div>
-          <div><p className="text-xs text-zinc-500">Não pagou</p><p className="font-semibold">{vendas.filter((v) => v.status === "nao_efetuado").length}</p></div>
+          <div><p className="text-xs text-apagado">Comprou</p><p className="font-semibold">{reais(validas.reduce((s, v) => s + Number(v.valor), 0))}</p></div>
+          <div><p className="text-xs text-apagado">Itens</p><p className="font-semibold">{validas.length}</p></div>
+          <div><p className="text-xs text-apagado">Não pagou</p><p className="font-semibold">{vendas.filter((v) => v.status === "nao_efetuado").length}</p></div>
         </div>
       </div>
 
       <section className="cartao p-4">
-        <h2 className="mb-2 font-semibold">Compras</h2>
+        <h2 className="mb-2">Compras</h2>
         <ul className="divide-y text-sm">
           {vendas.map((v) => {
             const item = v.pdv_itens as unknown as { ordem: number; pdvs: { nome: string } | null } | null;
             return (
               <li key={v.id} className="flex items-center justify-between gap-3 py-2">
-                <span>{(v.produtos as unknown as { nome: string } | null)?.nome}<span className="block text-xs text-zinc-400">{v.origem === "catalogo" ? "Catálogo" : `${item?.pdvs?.nome ?? "PDV"} #${item?.ordem ?? ""}`} · {dataHoraBR(v.criado_em)}</span></span>
-                <span className="text-right">{reais(Number(v.valor))}<span className={`block text-xs ${v.status === "atrasado" || v.status === "nao_efetuado" ? "text-red-600" : "text-zinc-400"}`}>{STATUS[v.status]}</span></span>
+                <span>{(v.produtos as unknown as { nome: string } | null)?.nome}<span className="block text-xs text-apagado">{v.origem === "catalogo" ? "Catálogo" : `${item?.pdvs?.nome ?? "PDV"} #${item?.ordem ?? ""}`} · {dataHoraBR(v.criado_em)}</span></span>
+                <span className="text-right">{reais(Number(v.valor))}<span className={`block text-xs ${v.status === "atrasado" || v.status === "nao_efetuado" ? "text-alerta" : "text-apagado"}`}>{STATUS[v.status]}</span></span>
               </li>
             );
           })}
@@ -64,7 +64,7 @@ export default async function CompradorPage({ params }: PageProps<"/painel/compr
 
       {!!envios?.length && (
         <section className="cartao p-4">
-          <h2 className="mb-2 font-semibold">Envios</h2>
+          <h2 className="mb-2">Envios</h2>
           <ul className="divide-y text-sm">
             {envios.map((e) => (
               <li key={e.id} className="flex justify-between py-2"><span>{dataHoraBR(e.criado_em)} · {e.status.replace("_", " ")}{e.codigo_rastreio && <span className="ml-1 font-mono text-xs">{e.codigo_rastreio}</span>}</span><span>{reais(Number(e.valor_frete))}</span></li>
