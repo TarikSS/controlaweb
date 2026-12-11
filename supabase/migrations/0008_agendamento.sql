@@ -1,5 +1,5 @@
 -- 0008 - Agendamento: chama o motor dos PDVs a cada minuto (abre, envia em lotes e encerra).
--- ANTES DE RODAR: troque SEU_SITE pelo endereço da Vercel e SEU_TOKEN pelo valor de CRON_TOKEN cadastrado na Vercel.
+-- ANTES DE RODAR: troque SEU_TOKEN pelo valor de CRON_TOKEN cadastrado na Vercel.
 
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
@@ -10,7 +10,7 @@ select cron.schedule(
   'controlaweb-pdvs',
   '* * * * *',
   $$ select net.http_get(
-       url := 'https://SEU_SITE/api/cron/pdvs?token=SEU_TOKEN',
+       url := 'https://controlaweb.vercel.app/api/cron/pdvs?token=SEU_TOKEN',
        timeout_milliseconds := 290000
      ); $$
 );
