@@ -17,7 +17,7 @@ const menu: { titulo: string; itens: { href: string; nome: string; embreve?: str
     titulo: "Vendas",
     itens: [
       { href: "/painel/pdvs", nome: "PDVs (leilões e vendas)" },
-      { href: "#", nome: "Financeiro e cobrança", embreve: "Fase 5" },
+      { href: "/painel/financeiro", nome: "Financeiro e cobrança" },
       { href: "#", nome: "Cofre e envios", embreve: "Fase 6" },
       { href: "#", nome: "Compradores e Ban List", embreve: "Fase 8" },
     ],

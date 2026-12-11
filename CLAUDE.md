@@ -106,7 +106,15 @@ Ela usa security_invoker: para o catálogo público (fase 7) criar uma função 
       (reservar_itens_envio), orçamento de 200 s; encerra com trava em encerrado_em, apura (regras/apuracao.ts), cria
       compradores (telefone ou lid:) e vendas pendentes com prazo, devolve não vendidos, manda link no grupo.
       Leilão com N unidades = N itens de 1 unidade. Datas de formulário = horário de Brasília (regras/datas.ts).
-- [ ] Fase 5 — área do comprador e Mercado Pago
+- [x] Fase 5 — área do cliente e Mercado Pago (código pronto, testes reais no final): /entrar com código de 6 dígitos no
+      WhatsApp (HMAC, 10 min, 5 tentativas, 3 códigos/15 min; sai pela instância da última loja onde comprou ou
+      WHATSAPP_INSTANCIA_PLATAFORMA) e sessão por magiclink+verifyOtp com e-mail interno <tel>@clientes.controlaweb.app.
+      /cliente: pedidos por loja (Pix /v1/payments ou cartão Checkout Pro, um pagamento por loja), /cliente/pagamento/[id]
+      com QR e consulta a cada 5 s, endereços (até 3), perfil. Webhook /api/webhooks/mercadopago/<loja_id> e
+      conferência de pendentes no cron (src/lib/pagamentos.ts, idempotente). /painel/financeiro: abas, relatório em lote
+      (um texto por cliente com TODAS as pendências, em fila_whatsapp, pula quem só tem LID), marcar pago, não efetuado.
+      Rotinas do minuto (src/lib/rotinas.ts): marcar_atrasados, conferir pagamentos, liberar reservas de 15 min,
+      fila de mensagens (5 por minuto, pausa de 6 a 12 s, só com WhatsApp conectado).
 - [ ] Fase 6 — cofre e envio (SuperFrete)
 - [ ] Fase 7 — catálogo público
 - [ ] Fase 8 — dashboard, financeiro, ban list
