@@ -6,14 +6,21 @@ import { reais } from "@/lib/formato";
 import { dataHoraBR } from "@/lib/regras/datas";
 import { Dica } from "@/components/Dica";
 
+function periodos() {
+  const agora = Date.now();
+  const br = new Date(agora - 3 * 3600_000); // calendário de Brasília
+  return {
+    inicioMes: new Date(Date.UTC(br.getUTCFullYear(), br.getUTCMonth(), 1, 3)).toISOString(), // dia 1, 00h de Brasília
+    fimHoje: new Date(agora + 24 * 3600_000).toISOString(),
+    umaSemana: new Date(agora - 7 * 86400_000).toISOString(),
+  };
+}
+
 // Painel inicial: primeiro o que precisa de ação hoje, depois os números do mês.
 export default async function DashboardPage() {
   const { supabase, loja } = await requireLojista();
   const admin = createAdminClient();
-  const agora = new Date();
-  const inicioMes = new Date(Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), 1, 3)).toISOString(); // 00h de Brasília
-  const fimHoje = new Date(Date.now() + 24 * 3600_000).toISOString();
-  const umaSemana = new Date(Date.now() - 7 * 86400_000).toISOString();
+  const { inicioMes, fimHoje, umaSemana } = periodos();
 
   const [abertas, etiquetar, postar, pdvsAtivos, pdvsHoje, filaErros, alertas, lojaInfo, vendasMes, cred, categorias, caixas, produtos] = await Promise.all([
     supabase.from("vendas").select("valor, status").eq("loja_id", loja.id).in("status", ["pendente", "atrasado"]),
