@@ -1,94 +1,91 @@
 @import "tailwindcss";
 
 /*
-  Identidade ControlaWeb
-  - Uma família só (Archivo). Títulos e valores em R$ usam a largura expandida, como etiqueta de preço.
-  - Tinta (texto/menu), folha (ação), papel (fundo), linha (bordas), lance (o que está ao vivo), alerta.
-  - Sem sombras: hierarquia por borda, fundo e peso do texto.
+  Identidade ControlaWeb: premium, minimalista, fácil.
+  - Uma família (Instrument Sans). Hierarquia por tamanho e cor, não por peso nem caixa.
+  - Tinta faz o trabalho principal (texto, botão principal). Folha só confirma e indica "você está aqui".
+  - Sem sombras e quase sem caixas: espaço, linhas finas (livro-caixa) e números grandes e leves.
 */
 @theme {
-  --font-sans: "Archivo Variable", system-ui, sans-serif;
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
 
-  --color-tinta: #17312c;
-  --color-tinta-2: #2d4a44;
-  --color-folha: #1f7a5c;
-  --color-folha-escura: #17604a;
-  --color-folha-clara: #e3f0ea;
-  --color-papel: #f5f6f2;
-  --color-linha: #d8ddd6;
-  --color-lance: #f2c14e;
-  --color-lance-clara: #fdf3d6;
-  --color-alerta: #b3391f;
-  --color-alerta-clara: #fbe9e4;
-  --color-apagado: #66736f;
+  --color-tinta: #1a1f1c;
+  --color-tinta-2: #4a524e;
+  --color-apagado: #858c88;
+  --color-papel: #f7f7f5;
+  --color-linha: #e6e7e3;
+  --color-folha: #2e6b55;
+  --color-folha-escura: #24573f;
+  --color-folha-clara: #edf3ef;
+  --color-lance: #c08a24;
+  --color-lance-clara: #f8f3e7;
+  --color-alerta: #b4432a;
+  --color-alerta-clara: #f9ede9;
 }
 
 @layer base {
-  /* No Tailwind 4 a borda padrão é a cor do texto: aqui ela vira a "linha" da marca */
+  /* No Tailwind 4 a borda padrão é a cor do texto: aqui ela vira a linha fina da marca */
   *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: var(--color-linha); }
 
-  /* Títulos: largos e firmes */
   h1, h2, h3 {
-    font-variation-settings: "wdth" 118;
-    letter-spacing: -0.01em;
     color: var(--color-tinta);
+    font-weight: 560;
+    letter-spacing: -0.015em;
     text-wrap: balance;
   }
-  h1 { font-weight: 750; }
-  h2, h3 { font-weight: 680; }
+  h1 { letter-spacing: -0.025em; }
 }
 
-html {
-  -webkit-tap-highlight-color: transparent;
-}
-
+html { -webkit-tap-highlight-color: transparent; }
 body {
   font-family: var(--font-sans);
-  font-variation-settings: "wdth" 100;
-  font-feature-settings: "tnum" 0;
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-folha);
+  outline: 2px solid var(--color-tinta);
   outline-offset: 2px;
+  border-radius: 6px;
 }
+::selection { background: var(--color-folha-clara); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
 @layer components {
-  /* Valor em destaque (R$, contagens): a "etiqueta de preço" da marca */
+  /* Números grandes e leves: a assinatura visual */
   .valor {
-    font-variation-settings: "wdth" 125;
-    font-weight: 780;
+    font-weight: 430;
+    letter-spacing: -0.03em;
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
     color: var(--color-tinta);
     white-space: nowrap;
+    line-height: 1.1;
   }
   .numeros { font-variant-numeric: tabular-nums; }
 
   .campo {
-    @apply w-full rounded-lg border border-linha bg-white px-3 py-2.5 text-[15px] text-tinta outline-none transition-colors placeholder:text-apagado/70 focus:border-folha focus:ring-3 focus:ring-folha/15 disabled:bg-papel sm:py-2 sm:text-sm;
+    @apply w-full rounded-[10px] border border-linha bg-white px-3.5 py-2.5 text-[15px] text-tinta outline-none transition-colors placeholder:text-apagado focus:border-tinta disabled:bg-papel disabled:text-apagado;
   }
   .rotulo {
-    @apply mb-1 block text-[13px] font-semibold text-tinta-2;
+    @apply mb-1.5 block text-[13px] text-tinta-2;
   }
   .botao {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-folha px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-folha-escura active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-9;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-tinta px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-tinta-2 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-10;
   }
   .botao-sec {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-linha bg-white px-4 py-2 text-sm font-semibold text-tinta transition-colors hover:border-tinta/30 hover:bg-papel active:translate-y-px disabled:opacity-50 sm:min-h-9;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-linha bg-white px-5 py-2 text-sm font-medium text-tinta transition-colors hover:border-tinta/40 active:scale-[.98] disabled:opacity-40 sm:min-h-10;
   }
   .botao-perigo {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-alerta/25 bg-white px-3 py-1.5 text-sm font-semibold text-alerta transition-colors hover:bg-alerta-clara active:translate-y-px disabled:opacity-50 sm:min-h-9;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-alerta transition-colors hover:bg-alerta-clara active:scale-[.98] disabled:opacity-40 sm:min-h-10;
   }
+  /* Superfície: branca, borda quase invisível, cantos generosos */
   .cartao {
-    @apply rounded-xl border border-linha bg-white;
+    @apply rounded-2xl border border-linha/80 bg-white;
   }
-  /* Selo de status (pago, atrasado, ao vivo...) */
   .selo {
-    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold;
+    @apply inline-flex items-center gap-1.5 text-xs text-tinta-2;
   }
 }

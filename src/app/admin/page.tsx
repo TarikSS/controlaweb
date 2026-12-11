@@ -42,7 +42,7 @@ export default async function AdminPage() {
       <header className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl sm:text-3xl">
-            <span className="text-folha">Controla</span>Web <span className="text-base font-normal text-apagado">· admin da plataforma</span>
+            ControlaWeb <span className="text-base font-normal text-apagado">· admin da plataforma</span>
           </h1>
           <p className="text-sm text-apagado">{user.email}</p>
         </div>
@@ -84,7 +84,7 @@ export default async function AdminPage() {
                 <p className="text-xs text-apagado">/{loja.slug} · {produtosDa(loja.id)} produtos ativos · desde {new Date(loja.criado_em).toLocaleDateString("pt-BR")}</p>
               </div>
               <div className="text-right">
-                <p className="text-lg font-semibold">{reais(fatDa(loja.id).total)}</p>
+                <p className="text-lg font-medium">{reais(fatDa(loja.id).total)}</p>
                 <p className="text-xs text-apagado">{fatDa(loja.id).qtd} venda(s) em {mes.rotulo}</p>
               </div>
               <div className="flex gap-2">
@@ -140,7 +140,7 @@ function Resumo({ titulo, valor, alerta }: { titulo: string; valor: string; aler
   return (
     <div className="cartao p-4">
       <p className="text-xs text-apagado">{titulo}</p>
-      <p className={`mt-1 text-xl font-semibold ${alerta ? "text-alerta" : ""}`}>{valor}</p>
+      <p className={`mt-1 text-xl font-medium ${alerta ? "text-alerta" : ""}`}>{valor}</p>
     </div>
   );
 }

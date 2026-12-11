@@ -39,7 +39,7 @@ export default async function CatalogoPage({ params, searchParams }: PageProps<"
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-          <Link href={`/c/${slug}`} className="text-lg font-semibold">{loja.nome}</Link>
+          <Link href={`/c/${slug}`} className="text-lg font-medium">{loja.nome}</Link>
           <div className="flex items-center gap-3 text-sm">
             <Link href="/cliente" className="text-apagado">Minha conta</Link>
             <LinkCarrinho slug={slug} />
@@ -55,9 +55,9 @@ export default async function CatalogoPage({ params, searchParams }: PageProps<"
         </form>
         {!!categorias?.length && (
           <nav className="flex gap-2 overflow-x-auto pb-1">
-            <Link href={`/c/${slug}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${!cat ? "bg-folha text-white" : "border bg-white"}`}>Tudo</Link>
+            <Link href={`/c/${slug}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${!cat ? "bg-tinta text-white" : "border bg-white"}`}>Tudo</Link>
             {categorias.map((c) => (
-              <Link key={c.id} href={`/c/${slug}?cat=${c.id}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${cat === c.id ? "bg-folha text-white" : "border bg-white"}`}>{c.nome}</Link>
+              <Link key={c.id} href={`/c/${slug}?cat=${c.id}`} className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm ${cat === c.id ? "bg-tinta text-white" : "border bg-white"}`}>{c.nome}</Link>
             ))}
           </nav>
         )}

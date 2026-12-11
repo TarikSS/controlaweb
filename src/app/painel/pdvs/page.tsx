@@ -41,7 +41,7 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
       </Dica>
 
       <details className="cartao p-5" open={!pdvs?.length && aba === "preparacao"}>
-        <summary className="cursor-pointer font-semibold">+ Novo PDV</summary>
+        <summary className="cursor-pointer font-medium">+ Novo PDV</summary>
         <div className="mt-4">
           {grupos?.length ? (
             <FormPdv grupos={grupos.map((g) => ({ id: g.id, nome: g.apelido ?? g.nome ?? "Grupo" }))} />
@@ -54,7 +54,7 @@ export default async function PdvsPage({ searchParams }: PageProps<"/painel/pdvs
       <div className="flex flex-wrap gap-1 border-b">
         {ABAS.map((a) => (
           <Link key={a.id} href={`/painel/pdvs?aba=${a.id}`}
-            className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === a.id ? "border-folha font-medium text-folha" : "border-transparent text-apagado hover:text-tinta"}`}>
+            className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === a.id ? "border-tinta font-medium text-tinta" : "border-transparent text-apagado hover:text-tinta"}`}>
             {a.nome} <span className="ml-1 rounded-full bg-papel px-1.5 text-xs">{qtdAba(a.id)}</span>
           </Link>
         ))}

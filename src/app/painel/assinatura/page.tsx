@@ -49,21 +49,21 @@ export default async function AssinaturaPage({ searchParams }: PageProps<"/paine
       <div className="grid gap-4 sm:grid-cols-3">
         <div className="cartao p-5">
           <p className="text-xs text-apagado">Plano atual</p>
-          <p className="mt-1 text-xl font-semibold">{dados?.isenta ? "Isenta" : plano.nome}</p>
+          <p className="mt-1 text-xl font-medium">{dados?.isenta ? "Isenta" : plano.nome}</p>
           {!dados?.isenta && <span className={`mt-2 inline-block rounded-full px-2 py-0.5 text-xs ${status.cor}`}>{status.texto}</span>}
         </div>
         <div className="cartao p-5">
           <p className="text-xs text-apagado">Faturamento em {mes.rotulo}</p>
-          <p className="mt-1 text-xl font-semibold">{reais(faturamento)}</p>
+          <p className="mt-1 text-xl font-medium">{reais(faturamento)}</p>
           <p className="text-xs text-apagado">{qtd} venda(s)</p>
         </div>
         <div className="cartao p-5">
           <p className="text-xs text-apagado">Uso do limite</p>
           {sit.percentual === null || dados?.isenta ? (
-            <p className="mt-1 text-xl font-semibold">Sem limite</p>
+            <p className="mt-1 text-xl font-medium">Sem limite</p>
           ) : (
             <>
-              <p className={`mt-1 text-xl font-semibold ${sit.nivel === "excedido" ? "text-alerta" : sit.nivel === "atencao" ? "text-tinta" : ""}`}>
+              <p className={`mt-1 text-xl font-medium ${sit.nivel === "excedido" ? "text-alerta" : sit.nivel === "atencao" ? "text-tinta" : ""}`}>
                 {Math.round(sit.percentual)}%
               </p>
               <div className="mt-2 h-2 rounded-full bg-papel">
@@ -97,10 +97,10 @@ export default async function AssinaturaPage({ searchParams }: PageProps<"/paine
               <form key={p.id} action={assinarPlano} className={`cartao flex flex-col gap-3 p-5 ${indicado ? "border-folha ring-2 ring-folha/20" : ""}`}>
                 <input type="hidden" name="plano_id" value={p.id} />
                 <div>
-                  <p className="font-semibold">{p.nome}</p>
+                  <p className="font-medium">{p.nome}</p>
                   <p className="text-sm text-apagado">{p.limite_mensal === null ? "Faturamento sem limite" : `Até ${reais(p.limite_mensal)} por mês`}</p>
                 </div>
-                <p className="text-2xl font-semibold">{reais(p.preco)}<span className="text-sm font-normal text-apagado">/mês</span></p>
+                <p className="text-2xl font-medium">{reais(p.preco)}<span className="text-sm font-normal text-apagado">/mês</span></p>
                 {indicado && <p className="text-xs font-medium text-folha">Indicado para o seu faturamento</p>}
                 {atual ? (
                   <p className="mt-auto rounded-lg bg-folha-clara py-2 text-center text-sm text-folha">Seu plano</p>

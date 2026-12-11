@@ -147,7 +147,7 @@ export default async function EstoquePage({ searchParams }: PageProps<"/painel/e
 function Aba({ ativo, href, children, pequeno }: { ativo: boolean; href: string; children: React.ReactNode; pequeno?: boolean }) {
   const base = pequeno ? "rounded-md px-3 py-1" : "rounded-full border px-4 py-1.5 text-sm";
   const cor = ativo
-    ? pequeno ? "bg-white shadow-sm font-medium" : "border-folha bg-folha text-white"
+    ? pequeno ? "bg-white shadow-sm font-medium" : "border-folha bg-tinta text-white"
     : pequeno ? "text-tinta-2" : "border-linha bg-white text-tinta-2 hover:bg-papel";
   return <Link href={href} className={`${base} ${cor}`}>{children}</Link>;
 }
@@ -156,7 +156,7 @@ function Resumo({ titulo, valor }: { titulo: string; valor: string }) {
   return (
     <div className="cartao p-4">
       <p className="text-xs text-apagado">{titulo}</p>
-      <p className="mt-1 text-xl font-semibold">{valor}</p>
+      <p className="mt-1 text-xl font-medium">{valor}</p>
     </div>
   );
 }

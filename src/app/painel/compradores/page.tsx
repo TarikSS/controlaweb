@@ -49,8 +49,8 @@ export default async function CompradoresPage({ searchParams }: PageProps<"/pain
       {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b">
         <div className="flex gap-1">
-          <Link href="/painel/compradores" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "lista" ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>Compradores</Link>
-          <Link href="/painel/compradores?aba=ban" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "ban" ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>Ban List ({banidos?.length ?? 0})</Link>
+          <Link href="/painel/compradores" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "lista" ? "border-tinta font-medium text-tinta" : "border-transparent text-apagado"}`}>Compradores</Link>
+          <Link href="/painel/compradores?aba=ban" className={`-mb-px border-b-2 px-4 py-2 text-sm ${aba === "ban" ? "border-tinta font-medium text-tinta" : "border-transparent text-apagado"}`}>Ban List ({banidos?.length ?? 0})</Link>
         </div>
         {aba === "lista" && <form className="pb-2"><input className="campo w-56 py-1.5" name="busca" placeholder="Nome ou telefone" defaultValue={busca} /></form>}
       </div>

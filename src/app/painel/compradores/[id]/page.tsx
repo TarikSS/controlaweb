@@ -41,9 +41,9 @@ export default async function CompradorPage({ params }: PageProps<"/painel/compr
         </div>
         {ban && <p className="rounded bg-alerta-clara p-2 text-sm text-alerta">Banido nesta loja{ban.motivo ? `: ${ban.motivo}` : ""}.</p>}
         <div className="grid grid-cols-3 gap-3 pt-2 text-sm">
-          <div><p className="text-xs text-apagado">Comprou</p><p className="font-semibold">{reais(validas.reduce((s, v) => s + Number(v.valor), 0))}</p></div>
-          <div><p className="text-xs text-apagado">Itens</p><p className="font-semibold">{validas.length}</p></div>
-          <div><p className="text-xs text-apagado">Não pagou</p><p className="font-semibold">{vendas.filter((v) => v.status === "nao_efetuado").length}</p></div>
+          <div><p className="text-xs text-apagado">Comprou</p><p className="font-medium">{reais(validas.reduce((s, v) => s + Number(v.valor), 0))}</p></div>
+          <div><p className="text-xs text-apagado">Itens</p><p className="font-medium">{validas.length}</p></div>
+          <div><p className="text-xs text-apagado">Não pagou</p><p className="font-medium">{vendas.filter((v) => v.status === "nao_efetuado").length}</p></div>
         </div>
       </div>
 

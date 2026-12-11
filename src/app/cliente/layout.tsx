@@ -16,7 +16,7 @@ export default async function ClienteLayout({ children }: LayoutProps<"/cliente"
     <div className="min-h-screen">
       <header className="sticky top-0 z-10 border-b bg-white">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-3">
-          <p className="font-semibold"><span className="text-folha">Controla</span>Web</p>
+          <p className="font-medium">ControlaWeb</p>
           <div className="flex items-center gap-3 text-sm">
             <span className="hidden text-apagado sm:inline">{comprador.nome ?? `+${comprador.telefone}`}</span>
             <form action={sairCliente}><button className="text-alerta">Sair</button></form>
@@ -24,7 +24,7 @@ export default async function ClienteLayout({ children }: LayoutProps<"/cliente"
         </div>
         <nav className="mx-auto flex max-w-3xl gap-1 overflow-x-auto px-2 pb-2">
           {menu.map((m) => (
-            <Link key={m.href} href={m.href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-tinta-2 hover:bg-folha-clara hover:text-folha">{m.nome}</Link>
+            <Link key={m.href} href={m.href} className="whitespace-nowrap rounded-full px-3 py-1.5 text-sm text-tinta-2 hover:bg-linha/50 hover:text-tinta">{m.nome}</Link>
           ))}
         </nav>
       </header>

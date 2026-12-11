@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Suspense } from "react";
 import { entrar, type EstadoLogin } from "./actions";
+import { Porta } from "@/components/Porta";
 
 const mensagens: Record<string, string> = {
   "sem-loja": "Seu usuário entrou, mas não está vinculado a nenhuma loja.",
@@ -17,7 +18,7 @@ function AvisoErro() {
   const erro = sp.get("erro");
   if (!erro) return null;
   return (
-    <div className="rounded-lg bg-lance-clara p-3 text-sm text-tinta">
+    <div className="border-l-2 border-lance py-1 pl-3 text-sm text-tinta">
       <p>{mensagens[erro] ?? erro}</p>
       {sp.get("detalhe") && <p className="mt-1 break-all font-mono text-xs">{sp.get("detalhe")}</p>}
     </div>
@@ -28,13 +29,11 @@ export default function LoginPage() {
   const [estado, acao, pendente] = useActionState<EstadoLogin, FormData>(entrar, {});
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <form action={acao} className="cartao w-full max-w-sm space-y-4 p-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl">
-            <span className="text-folha">Controla</span>Web
-          </h1>
-          <p className="text-sm text-apagado">Acesso do lojista</p>
+    <Porta>
+      <form action={acao} className="space-y-5">
+        <div className="space-y-1.5 pb-3">
+          <h1 className="text-[30px] leading-tight">Entrar na loja</h1>
+          <p className="text-apagado">Acesso do lojista e da equipe.</p>
         </div>
         <Suspense>
           <AvisoErro />
@@ -50,6 +49,6 @@ export default function LoginPage() {
         {estado.erro && <p className="text-sm text-alerta">{estado.erro}</p>}
         <button className="botao w-full" disabled={pendente}>{pendente ? "Entrando..." : "Entrar"}</button>
       </form>
-    </main>
+    </Porta>
   );
 }

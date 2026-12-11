@@ -137,7 +137,7 @@ export default async function WhatsappPage() {
 
       {/* DIAGNÓSTICO */}
       <details className="cartao p-5">
-        <summary className="cursor-pointer font-semibold">Diagnóstico (avisos recebidos do WhatsApp)</summary>
+        <summary className="cursor-pointer font-medium">Diagnóstico (avisos recebidos do WhatsApp)</summary>
         <p className="mt-2 text-xs text-apagado">Usado pelo suporte para conferir o que o WhatsApp está mandando. Guardado por 7 dias.</p>
         <ul className="mt-3 space-y-2 text-xs">
           {(eventos ?? []).map((ev) => (

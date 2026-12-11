@@ -1,19 +1,19 @@
 "use client";
 
 import { use, useActionState } from "react";
-import Link from "next/link";
 import { entrar, type EstadoEntrar } from "./actions";
+import { Porta } from "@/components/Porta";
 
 export default function EntrarCliente({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const sp = use(searchParams);
   const [e, acao, pendente] = useActionState<EstadoEntrar, FormData>(entrar, { etapa: "telefone" });
 
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <form action={acao} className="cartao w-full max-w-sm space-y-4 p-8">
-        <div>
-          <h1 className="text-2xl sm:text-3xl"><span className="text-folha">Controla</span>Web</h1>
-          <p className="text-sm text-apagado">Área do cliente: pedidos, pagamentos, cofre e envios</p>
+    <Porta>
+      <form action={acao} className="space-y-5">
+        <div className="space-y-1.5 pb-3">
+          <h1 className="text-[30px] leading-tight">{e.etapa === "telefone" ? "Entre com seu WhatsApp" : "Digite o código"}</h1>
+          <p className="text-apagado">{e.etapa === "telefone" ? "Sem senha: mandamos um código para o seu número." : `Enviamos 6 números para +${e.telefone}.`}</p>
         </div>
 
         <input type="hidden" name="voltar" value={String(sp.voltar ?? "")} />
@@ -25,13 +25,11 @@ export default function EntrarCliente({ searchParams }: { searchParams: Promise<
           </div>
         ) : (
           <div>
-            <p className="mb-2 text-sm text-tinta-2">Número: +{e.telefone}</p>
             <label className="rotulo" htmlFor="codigo">Código recebido no WhatsApp</label>
-            <input className="campo text-center text-2xl tracking-[0.5em]" id="codigo" name="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required autoFocus />
+            <input className="campo numeros py-3 text-center text-2xl tracking-[0.5em]" id="codigo" name="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={6} required autoFocus />
           </div>
         )}
 
-        {e.aviso && !e.erro && <p className="text-sm text-folha">{e.aviso}</p>}
         {e.erro && <p className="text-sm text-alerta">{e.erro}</p>}
 
         <button className="botao w-full" disabled={pendente}>
@@ -40,8 +38,7 @@ export default function EntrarCliente({ searchParams }: { searchParams: Promise<
         {e.etapa === "codigo" && (
           <button name="acao" value="reenviar" formNoValidate className="w-full text-sm text-apagado hover:text-tinta" disabled={pendente}>Não chegou? Enviar de novo</button>
         )}
-        <Link href="/" className="block text-center text-xs text-apagado">Voltar</Link>
       </form>
-    </main>
+    </Porta>
   );
 }

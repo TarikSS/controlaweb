@@ -95,7 +95,7 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
 
       {prep && (
         <details className="cartao p-5">
-          <summary className="cursor-pointer font-semibold">Editar nome e horários</summary>
+          <summary className="cursor-pointer font-medium">Editar nome e horários</summary>
           <div className="mt-4">
             <FormPdv grupos={[]} inicial={{ id, nome: pdv.nome, abertura: paraCampoLocal(pdv.abertura), encerramento: paraCampoLocal(pdv.encerramento), prazo_pagamento: paraCampoLocal(pdv.prazo_pagamento), abrir_sozinho: pdv.abrir_sozinho }} />
           </div>
@@ -165,7 +165,7 @@ export default async function PdvPage({ params, searchParams }: PageProps<"/pain
 
       {!!log?.length && (
         <details className="cartao p-5 text-sm">
-          <summary className="cursor-pointer font-semibold">Registro de eventos</summary>
+          <summary className="cursor-pointer font-medium">Registro de eventos</summary>
           <ul className="mt-3 space-y-1 text-xs text-tinta-2">
             {log.map((l, k) => <li key={k}>{dataHoraBR(l.criado_em)} · {l.tipo} · {JSON.stringify(l.detalhes)}</li>)}
           </ul>

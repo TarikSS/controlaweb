@@ -73,7 +73,7 @@ export default async function FinanceiroPage({ searchParams }: PageProps<"/paine
       <div className="flex flex-wrap items-center justify-between gap-2 border-b">
         <div className="flex flex-wrap gap-1">
           {ABAS.map((a) => (
-            <Link key={a.id} href={`/painel/financeiro?aba=${a.id}`} className={`-mb-px border-b-2 px-4 py-2 text-sm ${a.id === aba.id ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>{a.nome}</Link>
+            <Link key={a.id} href={`/painel/financeiro?aba=${a.id}`} className={`-mb-px border-b-2 px-4 py-2 text-sm ${a.id === aba.id ? "border-tinta font-medium text-tinta" : "border-transparent text-apagado"}`}>{a.nome}</Link>
           ))}
         </div>
         <form className="pb-2"><input type="hidden" name="aba" value={aba.id} /><input className="campo w-64 py-1.5" name="busca" placeholder="Cliente, telefone ou produto" defaultValue={busca} /></form>

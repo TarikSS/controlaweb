@@ -41,7 +41,7 @@ export default async function EnviosPage({ searchParams }: PageProps<"/painel/en
 
       <div className="flex flex-wrap gap-1 border-b">
         {ABAS.map((a, i) => (
-          <Link key={a.id} href={`/painel/envios?aba=${a.id}`} className={`-mb-px border-b-2 px-3 py-2 text-sm ${a.id === aba.id ? "border-folha font-medium text-folha" : "border-transparent text-apagado"}`}>
+          <Link key={a.id} href={`/painel/envios?aba=${a.id}`} className={`-mb-px border-b-2 px-3 py-2 text-sm ${a.id === aba.id ? "border-tinta font-medium text-tinta" : "border-transparent text-apagado"}`}>
             {a.nome}{i < 3 && contagens[i] > 0 && <span className="ml-1 rounded-full bg-folha-clara px-1.5 text-xs text-folha-escura">{contagens[i]}</span>}
           </Link>
         ))}

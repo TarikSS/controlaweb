@@ -29,8 +29,8 @@ export default async function PedidosPage({ searchParams }: PageProps<"/cliente"
     <div className="space-y-4">
       <h1 className="text-2xl sm:text-3xl">Meus pedidos</h1>
       <div className="flex gap-2">
-        <a href="/cliente" className={`rounded-full px-4 py-1.5 text-sm ${!historico ? "bg-folha text-white" : "border bg-white"}`}>Para pagar</a>
-        <a href="/cliente?aba=historico" className={`rounded-full px-4 py-1.5 text-sm ${historico ? "bg-folha text-white" : "border bg-white"}`}>Histórico</a>
+        <a href="/cliente" className={`rounded-full px-4 py-1.5 text-sm ${!historico ? "bg-tinta text-white" : "border bg-white"}`}>Para pagar</a>
+        <a href="/cliente?aba=historico" className={`rounded-full px-4 py-1.5 text-sm ${historico ? "bg-tinta text-white" : "border bg-white"}`}>Histórico</a>
       </div>
       {sp.erro && <p className="rounded-lg bg-alerta-clara p-3 text-sm text-alerta">{String(sp.erro)}</p>}
       {!historico && (

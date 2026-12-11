@@ -1,23 +1,13 @@
-import Link from "next/link";
+import { Porta } from "@/components/Porta";
 
 export default function Inicio() {
   return (
-    <main className="flex min-h-screen items-center justify-center p-6">
-      <div className="w-full max-w-md space-y-6 text-center">
-        <h1 className="text-3xl">
-          <span className="text-folha">Controla</span>Web
-        </h1>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <Link href="/entrar" className="cartao block p-6 hover:border-folha">
-            <p className="font-medium">Sou cliente</p>
-            <p className="mt-1 text-sm text-apagado">Pedidos, pagamentos, cofre e envios</p>
-          </Link>
-          <Link href="/loja" className="cartao block p-6 hover:border-folha">
-            <p className="font-medium">Sou lojista</p>
-            <p className="mt-1 text-sm text-apagado">Estoque, PDVs e vendas</p>
-          </Link>
-        </div>
-      </div>
-    </main>
+    <Porta>
+      <h1 className="text-[34px] leading-[1.05]">Vendas pelo WhatsApp, sob controle.</h1>
+      <ul className="mt-10 border-y">
+        <Porta.Item href="/entrar" titulo="Sou cliente" texto="Pagar pedidos, ver o cofre e acompanhar envios" />
+        <Porta.Item href="/loja" titulo="Sou lojista" texto="Estoque, leilões, cobrança e envios" />
+      </ul>
+    </Porta>
   );
 }

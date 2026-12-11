@@ -40,10 +40,10 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
         superadmin={superadmin}
         outrasLojas={outrasLojas.map((l) => ({ id: l.id, nome: l.nome }))}
       />
-      <main className="min-w-0 flex-1 px-4 pt-5 pb-28 sm:px-6 lg:px-10 lg:pt-8 lg:pb-12">
+      <main className="min-w-0 flex-1 px-5 pt-8 pb-28 sm:px-8 lg:px-12 lg:pt-14 lg:pb-16">
         {aviso && (
           <Link href="/painel/assinatura" className="mb-5 block rounded-lg border border-lance bg-lance-clara p-3 text-sm text-tinta hover:bg-lance/30">
-            {aviso} <span className="font-semibold underline">Ver assinatura</span>
+            {aviso} <span className="font-medium underline">Ver assinatura</span>
           </Link>
         )}
         {children}

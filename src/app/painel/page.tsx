@@ -13,6 +13,7 @@ function periodos() {
     inicioMes: new Date(Date.UTC(br.getUTCFullYear(), br.getUTCMonth(), 1, 3)).toISOString(), // dia 1, 00h de Brasília
     fimHoje: new Date(agora + 24 * 3600_000).toISOString(),
     umaSemana: new Date(agora - 7 * 86400_000).toISOString(),
+    hoje: new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo" }).format(agora),
   };
 }
 
@@ -20,7 +21,7 @@ function periodos() {
 export default async function DashboardPage() {
   const { supabase, loja } = await requireLojista();
   const admin = createAdminClient();
-  const { inicioMes, fimHoje, umaSemana } = periodos();
+  const { inicioMes, fimHoje, umaSemana, hoje } = periodos();
 
   const [abertas, etiquetar, postar, pdvsAtivos, pdvsHoje, filaErros, alertas, lojaInfo, vendasMes, cred, categorias, caixas, produtos] = await Promise.all([
     supabase.from("vendas").select("valor, status").eq("loja_id", loja.id).in("status", ["pendente", "atrasado"]),
@@ -77,59 +78,80 @@ export default async function DashboardPage() {
   const faltam = passos.filter((p) => !p.feito);
 
   return (
-    <div className="max-w-4xl space-y-6">
-      <h1 className="text-3xl">Hoje</h1>
-      <Dica titulo="Como usar esta tela">
-        <p>Aqui aparece só o que precisa de você: atrasados, pacotes para postar, PDVs do dia, avisos de erro. Quando a lista fica vazia, está tudo em dia. Os números do mês ficam logo abaixo.</p>
-      </Dica>
+    <div className="mx-auto max-w-3xl space-y-12">
+      <header className="space-y-3">
+        <p className="text-sm text-apagado first-letter:uppercase">{hoje}</p>
+        <h1 className="text-[34px] leading-none sm:text-[40px]">{tarefas.length ? `${tarefas.length} ${tarefas.length === 1 ? "coisa pede" : "coisas pedem"} sua atenção` : "Tudo em dia"}</h1>
+        <Dica titulo="Como usar esta tela">
+          <p>Aqui aparece só o que precisa de você: atrasados, pacotes para postar, PDVs do dia e avisos de erro. Quando a lista fica vazia, está tudo em dia. Os números do mês ficam logo abaixo.</p>
+        </Dica>
+      </header>
+
+      {tarefas.length > 0 && (
+        <ul className="border-y">
+          {tarefas.map((t, i) => (
+            <li key={i} className="border-b last:border-b-0">
+              <Link href={t.href} className="group flex items-center gap-4 py-4">
+                <span className={`h-2 w-2 shrink-0 rounded-full ${t.urgente ? "bg-alerta" : "bg-linha group-hover:bg-tinta"}`} aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className={`block ${t.urgente ? "text-alerta" : "text-tinta"}`}>{t.texto}</span>
+                  {t.detalhe && <span className="block text-sm text-apagado">{t.detalhe}</span>}
+                </span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="shrink-0 text-apagado transition-transform group-hover:translate-x-0.5 group-hover:text-tinta" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <section className="space-y-5">
+        <h2 className="text-lg">Este mês</h2>
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
+          <Numero titulo="Vendido" valor={reais(soma(vm))} sub={`${vm.length} ${vm.length === 1 ? "item" : "itens"}`} />
+          <Numero titulo="Recebido" valor={reais(soma(pagasMes))} sub={`${pagasMes.length} ${pagasMes.length === 1 ? "item" : "itens"}`} />
+          <Numero titulo="A receber" valor={reais(soma(ab))} sub={`${ab.length} ${ab.length === 1 ? "item" : "itens"}`} />
+          <Numero titulo="Compradores" valor={String(compradoresMes)} sub={compradoresMes ? `média de ${reais(soma(vm) / compradoresMes)}` : "nenhum ainda"} />
+          <Numero titulo="Pelo catálogo" valor={reais(soma(vm.filter((v) => v.origem === "catalogo")))} sub={wa?.catalogo_ativo ? "catálogo aberto" : "catálogo fechado"} />
+          <Numero titulo="Em estoque" valor={reais(estoqueValor)} sub={`${produtos.data?.length ?? 0} produtos`} />
+        </dl>
+      </section>
 
       {faltam.length > 0 && (
-        <section className="cartao space-y-2 p-5">
-          <h2 className="text-lg">Primeiros passos ({passos.length - faltam.length}/{passos.length})</h2>
-          <ul className="space-y-1 text-sm">
+        <section className="space-y-4">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-lg">Para começar</h2>
+            <span className="numeros text-sm text-apagado">{passos.length - faltam.length} de {passos.length}</span>
+          </div>
+          <div className="h-px w-full bg-linha"><div className="h-px bg-folha" style={{ width: `${((passos.length - faltam.length) / passos.length) * 100}%` }} /></div>
+          <ul className="space-y-1">
             {passos.map((p) => (
-              <li key={p.texto}>{p.feito ? <span className="text-apagado line-through">✓ {p.texto}</span> : <Link href={p.href} className="text-folha underline">○ {p.texto}</Link>}</li>
+              <li key={p.texto}>
+                {p.feito ? (
+                  <span className="flex items-center gap-3 py-1.5 text-apagado"><Check />{p.texto}</span>
+                ) : (
+                  <Link href={p.href} className="flex items-center gap-3 py-1.5 text-tinta hover:underline hover:decoration-linha hover:underline-offset-4">
+                    <span className="h-4 w-4 shrink-0 rounded-full border border-tinta/30" aria-hidden />{p.texto}
+                  </Link>
+                )}
+              </li>
             ))}
           </ul>
         </section>
       )}
-
-      <section className="space-y-2">
-        <h2 className="text-lg">O que fazer</h2>
-        {tarefas.length ? tarefas.map((t, i) => (
-          <Link key={i} href={t.href} className={`flex min-h-16 items-center justify-between gap-3 rounded-xl border bg-white p-4 transition-colors hover:border-tinta/30 ${t.urgente ? "border-alerta/30 border-l-4 border-l-alerta" : "border-linha"}`}>
-            <span>
-              <span className={`block font-medium ${t.urgente ? "text-alerta" : ""}`}>{t.texto}</span>
-              {t.detalhe && <span className="block text-sm text-apagado">{t.detalhe}</span>}
-            </span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-apagado" aria-hidden><path d="m9 6 6 6-6 6" /></svg>
-          </Link>
-        )) : <p className="cartao p-4 text-sm text-apagado">Tudo em dia por aqui. ✅</p>}
-      </section>
-
-      <section className="space-y-2">
-        <h2 className="text-lg">Este mês</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Cartao titulo="Vendido" valor={reais(soma(vm))} sub={`${vm.length} item(ns)`} />
-          <Cartao titulo="Recebido" valor={reais(soma(pagasMes))} sub={`${pagasMes.length} item(ns)`} />
-          <Cartao titulo="Compradores" valor={String(compradoresMes)} sub={compradoresMes ? `média ${reais(soma(vm) / compradoresMes)}` : ""} />
-          <Cartao titulo="Pelo catálogo" valor={reais(soma(vm.filter((v) => v.origem === "catalogo")))} sub={wa?.catalogo_ativo ? "catálogo aberto" : "catálogo fechado"} />
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Cartao titulo="A receber" valor={reais(soma(ab))} sub={`${ab.length} item(ns)`} />
-          <Cartao titulo="Estoque disponível" valor={reais(estoqueValor)} sub={`${produtos.data?.length ?? 0} produto(s)`} />
-        </div>
-      </section>
     </div>
   );
 }
 
-function Cartao({ titulo, valor, sub }: { titulo: string; valor: string; sub?: string }) {
+function Numero({ titulo, valor, sub }: { titulo: string; valor: string; sub?: string }) {
   return (
-    <div className="cartao p-4">
-      <p className="text-xs text-apagado">{titulo}</p>
-      <p className="valor mt-1 text-[clamp(1.1rem,4.8vw,1.5rem)]">{valor}</p>
-      {sub && <p className="text-xs text-apagado">{sub}</p>}
+    <div className="space-y-1.5 border-t pt-4">
+      <dt className="text-sm text-apagado">{titulo}</dt>
+      <dd className="valor text-[clamp(1.45rem,6vw,2rem)]">{valor}</dd>
+      {sub && <dd className="text-[13px] text-apagado">{sub}</dd>}
     </div>
   );
+}
+
+function Check() {
+  return <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 text-folha" aria-hidden><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>;
 }
