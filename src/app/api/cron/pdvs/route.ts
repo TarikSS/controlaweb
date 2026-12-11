@@ -8,10 +8,13 @@ import { rotinasDoMinuto } from "@/lib/rotinas";
 export const maxDuration = 300;
 
 export async function GET(request: NextRequest) {
-  const token = request.nextUrl.searchParams.get("token") ?? "";
-  const esperado = process.env.CRON_TOKEN ?? "";
-  if (!esperado || token.length !== esperado.length || !timingSafeEqual(Buffer.from(token), Buffer.from(esperado))) {
-    return NextResponse.json({ erro: "não autorizado" }, { status: 401 });
+  // trim: espaço ou quebra de linha colados sem querer na Vercel ou no SQL não devem travar o agendamento
+  const token = (request.nextUrl.searchParams.get("token") ?? "").trim();
+  const esperado = (process.env.CRON_TOKEN ?? "").trim();
+  if (!esperado) return NextResponse.json({ erro: "não autorizado", motivo: "CRON_TOKEN não cadastrado na Vercel (ou falta o Redeploy)" }, { status: 401 });
+  if (!token) return NextResponse.json({ erro: "não autorizado", motivo: "endereço do agendamento sem ?token=" }, { status: 401 });
+  if (token.length !== esperado.length || !timingSafeEqual(Buffer.from(token), Buffer.from(esperado))) {
+    return NextResponse.json({ erro: "não autorizado", motivo: "a senha do agendamento é diferente do CRON_TOKEN da Vercel" }, { status: 401 });
   }
   // PDVs e rotinas (fila de mensagens, atrasados, pagamentos, reservas) rodam em paralelo
   const [pdvs, rotinas] = await Promise.all([
